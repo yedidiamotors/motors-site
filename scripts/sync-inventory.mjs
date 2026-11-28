@@ -86,6 +86,8 @@ const HEADERS = {
   description: ['תיאור', 'description', 'הערות'],
   images:      ['תמונות', 'images', 'קישורי תמונות', 'תמונה'],
   publish:     ['הצג', 'הצג באתר', 'פרסום', 'publish', 'show'],
+  // פרטים שסומנו בפאנל כמידע פנימי — לא מוצגים באתר (28/11/2026). מפתחות באנגלית, מופרדים ברווח.
+  hidden:      ['הסתר', 'hidden'],
 };
 
 const norm = s => String(s ?? '').trim().toLowerCase().replace(/[\s_]+/g, '');
@@ -229,6 +231,8 @@ rows.slice(1).forEach((row, i) => {
     description: get(row, 'description'),
     imageIds,
     images: [],
+    // לשימוש פנימי בלבד — נמחק לפני הכתיבה ל-inventory.json (ראו applyHidden)
+    _hide: new Set(String(get(row, 'hidden') || '').toLowerCase().split(/[\s,;|]+/).filter(Boolean)),
   });
 });
 
@@ -290,6 +294,31 @@ const bestStatus = ms => ms.map(m => m.status).sort((a, b) => (RANK[a] ?? 9) - (
 const up = s => String(s ?? '').toUpperCase().trim();
 const words = s => String(s ?? '').trim().split(/\s+/).filter(w => w && !/^20\d\d$/.test(w));
 
+const hides = (m, key) => !!(m._hide && m._hide.has(key));
+
+// פרטים שסומנו בפאנל כמידע פנימי (עמודת "הסתר") מוסרים מהכרטיס הציבורי.
+// נעשה אחרי האיחוד לפי דגם, כדי שהסתרה לא תשנה לאיזה כרטיס היחידה שייכת.
+// צבע, תוספות ותיאור הם פר-יחידה (מטופלים גם בתוך groupByModel); שאר הפרטים — ברמת הכרטיס.
+const CARD_FIELDS = ['series', 'engine', 'drivetrain', 'fuel', 'transmission', 'body', 'doors', 'seats', 'gvwr', 'plant'];
+function applyHidden(cards, units) {
+  let n = 0;
+  for (const v of cards) {
+    const own = v._hide || new Set();
+    const card = v._hideCard || own;
+    if (card.size) n++;
+    for (const k of CARD_FIELDS) if (card.has(k)) v[k] = null;
+    if (card.has('safety')) v.safety = [];
+    if (card.has('equipment')) delete v.equipment;
+    if (!v.merged_ids) {
+      if (own.has('color')) v.color = null;
+      if (own.has('features')) v.features = [];
+      if (own.has('description')) v.description = null;
+    }
+  }
+  for (const v of [...cards, ...units]) { delete v._hide; delete v._hideCard; }
+  if (n) console.log(`פרטים פנימיים: הוסרו פרטים מ-${n} כרטיסים לפי הסימון בפאנל.`);
+}
+
 function groupByModel(list) {
   const groups = new Map();
   const out = [];
@@ -320,9 +349,12 @@ function groupByModel(list) {
       const colors = new Map();
       const variants = new Map();
       for (const m of shown) {
-        const c = (m.color || '').trim() || 'לא צוין';
-        if (!colors.has(c)) colors.set(c, []);
-        colors.get(c).push(m);
+        // יחידה שהצבע שלה סומן בפאנל כמידע פנימי לא נכנסת לרשימת הצבעים
+        if (!hides(m, 'color')) {
+          const c = (m.color || '').trim() || 'לא צוין';
+          if (!colors.has(c)) colors.set(c, []);
+          colors.get(c).push(m);
+        }
         const label = words(origModel.get(m)).filter(w => !commonUp.has(up(w))).join(' ') || (trims.length > 1 ? m.trim : '') || '';
         if (!label) continue;
         if (!variants.has(label)) variants.set(label, []);
@@ -334,14 +366,15 @@ function groupByModel(list) {
           : /^[A-Z]{3,}$/.test(w) ? w[0] + w.slice(1).toLowerCase() : w).join(', ');
       rep.colors = [...colors].map(([name, ms]) => ({ name, units: ms.length, status: bestStatus(ms) }));
       rep.variants = variants.size > 1 || (variants.size === 1 && members.length > [...variants.values()][0].length)
-        ? [...variants].map(([label, ms]) => ({ label: pretty(label), colors: [...new Set(ms.map(m => m.color).filter(Boolean))], status: bestStatus(ms) }))
+        ? [...variants].map(([label, ms]) => ({ label: pretty(label), colors: [...new Set(ms.filter(m => !hides(m, 'color')).map(m => m.color).filter(Boolean))], status: bestStatus(ms) }))
         : [];
       rep.model = common.length ? common.join(' ') : rep.model;
-      rep.color = rep.colors.length > 1 ? `מגיע ב-${rep.colors.length} צבעים` : rep.colors[0]?.name || rep.color;
+      rep.color = rep.colors.length > 1 ? `מגיע ב-${rep.colors.length} צבעים` : rep.colors[0]?.name || null;
 
       // תוספות: מה שיש בכל היחידות — features; מה שיש רק בחלק — features_some
-      const all = shown.map(m => new Set(m.features || []));
-      const union = [...new Set(shown.flatMap(m => m.features || []))];
+      const withFeatures = shown.filter(m => !hides(m, 'features'));
+      const all = withFeatures.map(m => new Set(m.features || []));
+      const union = [...new Set(withFeatures.flatMap(m => m.features || []))];
       rep.features = union.filter(f => all.every(s => s.has(f)));
       rep.features_some = union.filter(f => !all.every(s => s.has(f)));
 
@@ -353,7 +386,9 @@ function groupByModel(list) {
       rep.status = bestStatus(members);
       rep.km = null;
       rep.images = [...new Set([...open, ...members].flatMap(m => m.images || []))];
-      rep.description = rep.description || members.map(m => m.description).find(Boolean) || null;
+      rep.description = members.map(m => hides(m, 'description') ? null : m.description).find(Boolean) || null;
+      // פרט כללי (מנוע, משקל...) שסומן כפנימי באחת היחידות — מוסתר בכרטיס המשותף
+      rep._hideCard = new Set(members.flatMap(m => [...(m._hide || [])]));
       rep.merged_ids = members.slice(1).map(m => m.id);
     }
     out.push(rep);
@@ -394,6 +429,7 @@ applyTrimEquipment(vehicles);
 // והסטטוס: זמין אם יש אחד זמין → בדרך אם יש אחד בדרך → אחרת נמכר.
 // אלעד (23/10/2026): הורחב לכרטיס אחד לכל דגם — צבעים, גרסאות ותוספות מוצגים בכרטיס.
 const publicVehicles = groupByModel(vehicles);
+applyHidden(publicVehicles, vehicles);
 
 // תמונת מודעה 1200×630 לכל רכב (og:image לוואטסאפ/פייסבוק + קובץ להורדה)
 try { buildShareImages({ root: ROOT, vehicles: publicVehicles }); } catch (e) { console.log('תמונות מודעה דולגו: ' + e.message); }
