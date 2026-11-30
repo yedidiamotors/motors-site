@@ -1,78 +1,9 @@
 {
-  "updated_at": "2026-10-27T05:29:32.237Z",
+  "updated_at": "2026-11-30T05:23:37.920Z",
   "source": "google-sheet",
   "count": 23,
-  "units": 26,
+  "units": 25,
   "vehicles": [
-    {
-      "id": "TI-MERCEDES-GLC-300E-2021-7THAS",
-      "make": "MERCEDES",
-      "model": "GLC 300E",
-      "year": 2021,
-      "trim": null,
-      "color": "כסף מטלי",
-      "km": 102000,
-      "price": null,
-      "currency": "ILS",
-      "status": "available",
-      "condition": "יד שנייה",
-      "engine": null,
-      "drivetrain": null,
-      "series": null,
-      "fuel": null,
-      "transmission": null,
-      "body": null,
-      "doors": null,
-      "gvwr": null,
-      "plant": null,
-      "seats": null,
-      "safety": [],
-      "spec_source": null,
-      "features": [
-        "יד 1"
-      ],
-      "description": null,
-      "images": [
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1M5LCc6GWcnfLZs0mCxwMMsrTzJKtk_xC.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1eunCEY1Ry6DHCtHYs-TPz5z1gTxSx6z3.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/14AwjiJvahcvqOmdUOpf-qQVLlUIYZK9N.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1w7hA-VaGtsKMHX8K2t9hTyThwgcVkP7Q.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1MHwRKN1024_YSfORh_04584oUbmpczEg.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1ZOCFUkqQfPYfu-W0bcEkxQhUKf1xZjvT.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1yMPc8G_XGxWsfmxoERk_x2cSUs3z3xhA.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1tdCsQZF9WBvKXmo2rfZMUY7j3V4aYmDE.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1jHIW-ANQ7lozicLPZAYFTtKuJh1Ph02q.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1qfeEdl9-viQlEdUlVP369-GqtcwZANd3.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1UCofQW9dG7guNBni1yMDC2RLn-B6wGn3.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1sdxrBB57eo7aN1MgYF5bRIb1nxsl_qcG.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1OiP9VkSj_I2AQvjyXLX83yr5F2YbxwoK.webp",
-        "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/1WFy3pbz-YmNv_CYQEQeJ2g8Ey1BJeOv3.webp"
-      ],
-      "equipment": [
-        "מנוע 2.0 ליטר טורבו 4 צילינדרים עם מערכת היברידית קלה 48V — 255 כ״ס, 295 ליברות-רגל",
-        "תיבת הילוכים אוטומטית 9G-TRONIC ‏9 הילוכים והנעה כפולה 4MATIC",
-        "0–100 קמ״ש בכ־6.2 שניות",
-        "לוח מחוונים דיגיטלי 12.3 אינץ׳ ומסך מגע מרכזי 11.9 אינץ׳ (MBUX)",
-        "Apple CarPlay ו־Android Auto אלחוטיים, טעינה אלחוטית לטלפון",
-        "מושבים קדמיים חשמליים מחוממים עם זיכרון",
-        "גג זכוכית פנורמי נפתח",
-        "פנסי LED",
-        "תאורת אווירה 64 צבעים",
-        "דלת תא מטען חשמלית",
-        "Blind Spot Assist והתרעת חוצה־תנועה אחורית",
-        "Active Brake Assist",
-        "PARKTRONIC עם חניה אוטומטית וחיישני חניה קדמיים ואחוריים",
-        "KEYLESS-GO — כניסה והתנעה ללא מפתח",
-        "כושר גרירה עד כ־1,590 ק״ג"
-      ],
-      "perf": {
-        "hp": 255,
-        "accel_0_100": 6.2,
-        "towing_kg": 1590
-      },
-      "equipment_slug": "glc300-coupe",
-      "share_image": "/assets/vehicles/TI-MERCEDES-GLC-300E-2021-7THAS/share.jpg"
-    },
     {
       "id": "TI-CHEVROLET-SAVANA-MAX-2018-8JEKT",
       "make": "CHEVROLET",
@@ -316,7 +247,7 @@
       "year": 2022,
       "trim": null,
       "color": "ירוק",
-      "km": 152000,
+      "km": 159000,
       "price": null,
       "currency": "ILS",
       "status": "available",
@@ -365,7 +296,7 @@
       "km": 112000,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "יד שנייה",
       "engine": null,
       "drivetrain": null,
@@ -396,7 +327,7 @@
       "km": 161000,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "יד שנייה",
       "engine": null,
       "drivetrain": null,
@@ -444,7 +375,7 @@
       "km": 155000,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "יד שנייה",
       "engine": null,
       "drivetrain": null,
@@ -480,7 +411,7 @@
       "km": 43000,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "יד שנייה",
       "engine": null,
       "drivetrain": null,
@@ -516,6 +447,42 @@
       "share_image": "/assets/vehicles/TI-CHEVROLET-SILVERADO-4WT-2025-MK21E/share.jpg"
     },
     {
+      "id": "550666",
+      "make": "RAM",
+      "model": "Ram 1500 TRX SRT Crew Cab 4x4",
+      "year": 2027,
+      "trim": "RHO/TRX",
+      "color": "שחור",
+      "km": 0,
+      "price": null,
+      "currency": "ILS",
+      "status": "available",
+      "condition": "חדש",
+      "engine": "6.2L V8 · 777 כ״ס",
+      "drivetrain": "4x4",
+      "series": null,
+      "fuel": "בנזין",
+      "transmission": null,
+      "body": "טנדר",
+      "doors": null,
+      "gvwr": "מ-3,175 עד 3,629 ק״ג",
+      "plant": "ארה״ב",
+      "seats": null,
+      "safety": [
+        "מצלמת רוורס",
+        "בקרת יציבות (ESC)",
+        "בקרת אחיזה",
+        "ABS",
+        "חלונות עם עצירה אוטומטית בהיתקלות",
+        "כריות אוויר: קדמיות, צד"
+      ],
+      "spec_source": "VIN",
+      "features": [],
+      "description": null,
+      "images": [],
+      "share_image": "/assets/vehicles/550666/share.jpg"
+    },
+    {
       "id": "071892",
       "make": "TOYOTA",
       "model": "Land Cruiser Premium Package 20",
@@ -534,7 +501,7 @@
       "transmission": null,
       "body": "SUV / ג׳יפ",
       "doors": 5,
-      "gvwr": "עד 3,175 ק״ג",
+      "gvwr": "מ-2,722 עד 3,175 ק״ג",
       "plant": "יפן",
       "seats": null,
       "safety": [
@@ -570,7 +537,7 @@
       "transmission": "אוטומטית · 8 הילוכים",
       "body": "SUV / ג׳יפ",
       "doors": 5,
-      "gvwr": "עד 3,629 ק״ג",
+      "gvwr": "מ-3,175 עד 3,629 ק״ג",
       "plant": "סלובקיה",
       "seats": null,
       "safety": [
@@ -604,11 +571,63 @@
       "share_image": "/assets/vehicles/639487/share.jpg"
     },
     {
-      "id": "605037",
+      "id": "635057",
+      "make": "LAND",
+      "model": "ROVER",
+      "year": 2026,
+      "trim": "110 S",
+      "color": "לבן",
+      "km": 0,
+      "price": null,
+      "currency": "ILS",
+      "status": "available",
+      "condition": "חדש",
+      "engine": "3.0L L6 · AJ120 · 395 כ״ס",
+      "drivetrain": "הנעה כפולה (AWD)",
+      "series": null,
+      "fuel": "בנזין",
+      "transmission": "אוטומטית · 8 הילוכים",
+      "body": "SUV / ג׳יפ",
+      "doors": 5,
+      "gvwr": "מ-2,722 עד 3,175 ק״ג",
+      "plant": "סלובקיה",
+      "seats": null,
+      "safety": [
+        "בקרת שיוט אדפטיבית",
+        "התרעת התנגשות מלפנים",
+        "בלימת חירום אוטונומית",
+        "תגבור בלימה דינמי",
+        "בלימת חירום לזיהוי הולכי רגל",
+        "בלימת חירום אוטומטית ברוורס",
+        "ניטור שטח מת",
+        "התערבות אקטיבית בשטח מת",
+        "התרעת סטייה מנתיב",
+        "שמירת נתיב אקטיבית",
+        "התרעת תנועה חוצה מאחור",
+        "מצלמת רוורס",
+        "אור גבוה אוטומטי",
+        "תאורת יום",
+        "התנעה ללא מפתח",
+        "בקרת יציבות (ESC)",
+        "בקרת אחיזה",
+        "ABS",
+        "חלונות עם עצירה אוטומטית בהיתקלות",
+        "פנסי LED",
+        "ניטור לחץ אוויר בצמיגים",
+        "כריות אוויר: קדמיות, צד"
+      ],
+      "spec_source": "VIN",
+      "features": [],
+      "description": "Land Rover Defender 110 P400 S 5 מקומות",
+      "images": [],
+      "share_image": "/assets/vehicles/635057/share.jpg"
+    },
+    {
+      "id": "605015",
       "make": "GMC",
       "model": "HUMMER EV 2X PICKUP",
       "year": 2026,
-      "trim": "2X",
+      "trim": "3VL 2X",
       "color": "לבן",
       "km": 0,
       "price": null,
@@ -622,7 +641,7 @@
       "transmission": null,
       "body": "טנדר",
       "doors": 4,
-      "gvwr": "עד 6,350 ק״ג",
+      "gvwr": "מ-4,536 עד 6,350 ק״ג",
       "plant": "ארה״ב",
       "seats": null,
       "safety": [
@@ -675,7 +694,57 @@
         "towing_kg": 5490
       },
       "equipment_slug": "hummer-ev-2x",
-      "share_image": "/assets/vehicles/605037/share.jpg"
+      "share_image": "/assets/vehicles/605015/share.jpg"
+    },
+    {
+      "id": "603885",
+      "make": "GMC",
+      "model": "HUMMER EV 3X SUV",
+      "year": 2026,
+      "trim": "3X Carbon Fiber Package",
+      "color": "אפור מט",
+      "km": 0,
+      "price": null,
+      "currency": "ILS",
+      "status": "available",
+      "condition": "חדש",
+      "engine": "חשמלי",
+      "drivetrain": "הנעה כפולה (AWD)",
+      "series": null,
+      "fuel": "חשמלי",
+      "transmission": null,
+      "body": "SUV / ג׳יפ",
+      "doors": 4,
+      "gvwr": "מ-4,536 עד 6,350 ק״ג",
+      "plant": "ארה״ב",
+      "seats": null,
+      "safety": [
+        "התרעת התנגשות מלפנים",
+        "בלימת חירום אוטונומית",
+        "תגבור בלימה דינמי",
+        "בלימת חירום לזיהוי הולכי רגל",
+        "בלימת חירום אוטומטית ברוורס",
+        "ניטור שטח מת",
+        "התרעת סטייה מנתיב",
+        "שמירת נתיב אקטיבית",
+        "התרעת תנועה חוצה מאחור",
+        "מצלמת רוורס",
+        "חיישני חניה",
+        "אור גבוה אוטומטי",
+        "תאורת יום",
+        "התנעה ללא מפתח",
+        "בקרת יציבות (ESC)",
+        "בקרת אחיזה",
+        "ABS",
+        "חלונות עם עצירה אוטומטית בהיתקלות",
+        "פנסי LED",
+        "ניטור לחץ אוויר בצמיגים"
+      ],
+      "spec_source": "VIN",
+      "features": [],
+      "description": null,
+      "images": [],
+      "share_image": "/assets/vehicles/603885/share.jpg"
     },
     {
       "id": "257709",
@@ -696,7 +765,7 @@
       "transmission": null,
       "body": "סדאן",
       "doors": 4,
-      "gvwr": "עד 2,722 ק״ג",
+      "gvwr": "מ-2,268 עד 2,722 ק״ג",
       "plant": "גרמניה",
       "seats": 5,
       "safety": [
@@ -769,7 +838,7 @@
       "transmission": null,
       "body": "SUV / ג׳יפ",
       "doors": 4,
-      "gvwr": "עד 2,722 ק״ג",
+      "gvwr": "מ-2,268 עד 2,722 ק״ג",
       "plant": "גרמניה",
       "seats": 5,
       "safety": [
@@ -839,83 +908,12 @@
       "share_image": "/assets/vehicles/495842/share.jpg"
     },
     {
-      "id": "414331",
-      "make": "CHEVROLET",
-      "model": "SILVERADO EV 8WT MR",
-      "year": 2026,
-      "trim": "8WT",
-      "color": "לבן",
-      "km": 0,
-      "price": null,
-      "currency": "ILS",
-      "status": "available",
-      "condition": "חדש",
-      "engine": "חשמלי",
-      "drivetrain": "הנעה כפולה (AWD)",
-      "series": null,
-      "fuel": "חשמלי",
-      "transmission": null,
-      "body": "טנדר",
-      "doors": 4,
-      "gvwr": "עד 4,536 ק״ג",
-      "plant": "ארה״ב",
-      "seats": null,
-      "safety": [
-        "התרעת התנגשות מלפנים",
-        "תגבור בלימה דינמי",
-        "בלימת חירום לזיהוי הולכי רגל",
-        "בלימת חירום אוטומטית ברוורס",
-        "ניטור שטח מת",
-        "התרעת סטייה מנתיב",
-        "שמירת נתיב אקטיבית",
-        "מצלמת רוורס",
-        "אור גבוה אוטומטי",
-        "תאורת יום",
-        "התנעה ללא מפתח",
-        "בקרת יציבות (ESC)",
-        "בקרת אחיזה",
-        "ABS",
-        "חלונות עם עצירה אוטומטית בהיתקלות",
-        "פנסי LED",
-        "ניטור לחץ אוויר בצמיגים",
-        "כריות אוויר: קדמיות, צד, וילון"
-      ],
-      "spec_source": "VIN",
-      "features": [
-        "נקודת עיגון",
-        "הנעה מרחוק"
-      ],
-      "description": null,
-      "images": [],
-      "equipment": [
-        "סוללת Max Range — טווח עד כ־793 ק״מ (493 מייל, EPA)",
-        "שני מנועים, הנעה 4WD — 510 כ״ס ו־580 ליברות-רגל",
-        "טעינה מהירה DC עד 350 קילוואט (800 וולט) — כ־160 ק״מ ב־10 דקות; מטען AC 19.2 קילוואט",
-        "מסך מרכזי 17.7 אינץ׳ עם Google Built-in ולוח מחוונים דיגיטלי 11 אינץ׳",
-        "ריפוד Evotex (דמוי עור), בקרת אקלים דו־אזורית",
-        "תא מטען קדמי נעול (eTrunk)",
-        "מצלמות HD Surround Vision",
-        "Chevy Safety Assist — בלימת חירום אוטומטית משופרת, התרעת התנגשות, שמירת נתיב, IntelliBeam",
-        "בקרת שיוט אדפטיבית והכוונת וו גרירה (Hitch Guidance)",
-        "כניסה והתנעה ללא מפתח, פנסי LED, מראות חשמליות מחוממות",
-        "כושר גרירה עד כ־5,670 ק״ג"
-      ],
-      "perf": {
-        "range_km": 793,
-        "hp": 510,
-        "dc_kw": 350,
-        "towing_kg": 5670
-      },
-      "equipment_slug": "silverado-ev-wt",
-      "share_image": "/assets/vehicles/414331/share.jpg"
-    },
-    {
-      "id": "413288",
+      "id": "413563",
       "make": "CHEVROLET",
       "model": "SILVERADO EV LT",
       "year": 2026,
       "trim": null,
-      "color": "מגיע ב-3 צבעים",
+      "color": "מגיע ב-2 צבעים",
       "km": null,
       "price": null,
       "currency": "ILS",
@@ -928,7 +926,7 @@
       "transmission": null,
       "body": "טנדר",
       "doors": 4,
-      "gvwr": "עד 4,536 ק״ג",
+      "gvwr": "מ-4,082 עד 4,536 ק״ג",
       "plant": "ארה״ב",
       "seats": null,
       "safety": [
@@ -956,7 +954,7 @@
         "נקודת עיגון",
         "הנעה מרחוק"
       ],
-      "description": "גג פנורמי",
+      "description": "ללא גג פנורמי",
       "images": [],
       "equipment": [
         "סוללת Extended Range — טווח עד כ־660 ק״מ (410 מייל, EPA)",
@@ -969,7 +967,7 @@
         "בקרת שיוט אדפטיבית, Chevy Safety Assist, מצלמות HD Surround Vision, בקר בלמי גרור",
         "כניסה והתנעה ללא מפתח, התנעה מרחוק, Hitch Guidance",
         "כושר גרירה עד כ־5,670 ק״ג",
-        "חבילת Premium: Super Cruise — נהיגה ללא ידיים בכבישים ממופים, תצוגה עילית 14 אינץ׳, Multi-Flex Midgate — פתח בין הארגז לתא הנוסעים, מטען AC 19.2 קילוואט, חניה אוטומטית משופרת, ציפוי ארגז"
+        "חבילת Plus: מושבים קדמיים חשמליים מחוממים ומאווררים, מושבים אחוריים מחוממים, דלת ארגז Multi-Flex, הזנת חשמל החוצה"
       ],
       "perf": {
         "range_km": 769,
@@ -979,11 +977,6 @@
       },
       "equipment_slug": "silverado-ev-lt",
       "colors": [
-        {
-          "name": "אפור בטון",
-          "units": 1,
-          "status": "available"
-        },
         {
           "name": "בלו סמוק",
           "units": 2,
@@ -997,14 +990,6 @@
       ],
       "variants": [
         {
-          "label": "Premium, סוללה מוגדלת (ER)",
-          "colors": [
-            "אפור בטון",
-            "שחור"
-          ],
-          "status": "available"
-        },
-        {
           "label": "Plus, סוללה מוגדלת (ER)",
           "colors": [
             "בלו סמוק"
@@ -1017,29 +1002,35 @@
             "בלו סמוק"
           ],
           "status": "available"
+        },
+        {
+          "label": "Premium, סוללה מוגדלת (ER)",
+          "colors": [
+            "שחור"
+          ],
+          "status": "available"
         }
       ],
       "features_some": [],
-      "units": 4,
-      "units_available": 4,
+      "units": 3,
+      "units_available": 3,
       "merged_ids": [
-        "413563",
         "414671",
         "415561"
       ],
-      "share_image": "/assets/vehicles/413288/share.jpg"
+      "share_image": "/assets/vehicles/413563/share.jpg"
     },
     {
-      "id": "413055",
+      "id": "413919",
       "make": "CHEVROLET",
-      "model": "SILVERADO EV TRAIL BOSS PREMIUM ER",
+      "model": "SILVERADO EV TRAIL BOSS ER PREMIUM",
       "year": 2026,
       "trim": "2TR",
       "color": "לבן פנינה",
       "km": 0,
       "price": null,
       "currency": "ILS",
-      "status": "sold",
+      "status": "available",
       "condition": "חדש",
       "engine": "חשמלי",
       "drivetrain": "הנעה כפולה (AWD)",
@@ -1048,7 +1039,7 @@
       "transmission": null,
       "body": "טנדר",
       "doors": 4,
-      "gvwr": "עד 6,350 ק״ג",
+      "gvwr": "מ-4,536 עד 6,350 ק״ג",
       "plant": "ארה״ב",
       "seats": null,
       "safety": [
@@ -1076,7 +1067,7 @@
         "נקודת עיגון",
         "הנעה מרחוק"
       ],
-      "description": "עם גג פנורמי",
+      "description": "ללא גג פנורמי",
       "images": [],
       "equipment": [
         "סוללת Extended Range — טווח עד כ־660 ק״מ (410 מייל, הערכת היצרן)",
@@ -1101,7 +1092,7 @@
         "towing_kg": 5670
       },
       "equipment_slug": "silverado-ev-trail-boss",
-      "share_image": "/assets/vehicles/413055/share.jpg"
+      "share_image": "/assets/vehicles/413919/share.jpg"
     },
     {
       "id": "416023",
@@ -1122,7 +1113,7 @@
       "transmission": null,
       "body": "טנדר",
       "doors": 4,
-      "gvwr": "עד 6,350 ק״ג",
+      "gvwr": "מ-4,536 עד 6,350 ק״ג",
       "plant": "ארה״ב",
       "seats": null,
       "safety": [
@@ -1176,92 +1167,6 @@
       },
       "equipment_slug": "sierra-ev-denali",
       "share_image": "/assets/vehicles/416023/share.jpg"
-    },
-    {
-      "id": "408805",
-      "make": "GMC",
-      "model": "SIERRA EV ELEVATION PREMIUM ER 18",
-      "year": 2026,
-      "trim": "Elevation",
-      "color": "לבן",
-      "km": 0,
-      "price": null,
-      "currency": "ILS",
-      "status": "available",
-      "condition": "חדש",
-      "engine": "חשמלי",
-      "drivetrain": "הנעה כפולה (AWD)",
-      "series": null,
-      "fuel": "חשמלי",
-      "transmission": null,
-      "body": "טנדר",
-      "doors": 4,
-      "gvwr": "עד 4,536 ק״ג",
-      "plant": "ארה״ב",
-      "seats": null,
-      "safety": [
-        "התרעת התנגשות מלפנים",
-        "תגבור בלימה דינמי",
-        "התרעת סטייה מנתיב",
-        "שמירת נתיב אקטיבית",
-        "מצלמת רוורס",
-        "אור גבוה אוטומטי",
-        "תאורת יום",
-        "התנעה ללא מפתח",
-        "בקרת יציבות (ESC)",
-        "בקרת אחיזה",
-        "ABS",
-        "חלונות עם עצירה אוטומטית בהיתקלות",
-        "פנסי LED",
-        "ניטור לחץ אוויר בצמיגים",
-        "כריות אוויר: קדמיות, צד, וילון"
-      ],
-      "spec_source": "VIN",
-      "features": [
-        "נקודת עיגון"
-      ],
-      "description": "'גאנט",
-      "images": [
-        "/assets/vehicles/408805/1HD-EqtfmI05OJ83dnkSpsRpKlU5wEuCk.webp",
-        "/assets/vehicles/408805/17IE7MDRZqHfKEQufp4FvoIgiEM9z3vzw.webp",
-        "/assets/vehicles/408805/1YSU78iJcb6Zeo805eHCzr-QAuiuq1vjK.webp",
-        "/assets/vehicles/408805/1njLbt2GG4AnsX-NQ_m7Auh8E-V4cajtO.webp",
-        "/assets/vehicles/408805/16NcpnxP4DS03KKTtQXX3umh358xC9wQe.webp",
-        "/assets/vehicles/408805/1CZv9ql1kTfgicMii6E_UMH31qVtACLXw.webp",
-        "/assets/vehicles/408805/16bBwyQfkXSA6lZwe_lOfoPKkCdgGJxJ5.webp",
-        "/assets/vehicles/408805/1xm5ElxN3YqmBqpJhjExXe2eFH2eDiurh.webp",
-        "/assets/vehicles/408805/1Y33bvWQ5my3WF3Fx3RVqH3DG9mH5BoIV.webp",
-        "/assets/vehicles/408805/1OHgEoiHVY2Tq_vzqLeh-hC6-ZKq830bT.webp",
-        "/assets/vehicles/408805/1Wy2bfyRu7gvOidY8hO9x2vhW5ZiNJrFQ.webp",
-        "/assets/vehicles/408805/18AQ23EJAIxfQQXKzQ4XO_nAYWTJD4i_x.webp",
-        "/assets/vehicles/408805/1MwmnOdeXhRLia-64yp-1WJKSKa_-2Dtm.webp",
-        "/assets/vehicles/408805/1zXyhdANUtqt5ve9NixDOI1WI5spXPbTt.webp"
-      ],
-      "wheels_in": 20,
-      "trim_raw": "Elevation 20",
-      "equipment": [
-        "סוללת Extended Range — טווח עד כ־660 ק״מ (410 מייל, הערכת היצרן)",
-        "שני מנועים, הנעה e4WD — 645 כ״ס ו־765 ליברות-רגל",
-        "טעינה מהירה DC עד 300 קילוואט",
-        "מסך מרכזי 16.8 אינץ׳ עם Google Built-in ולוח מחוונים דיגיטלי 11 אינץ׳",
-        "מושב נהג חשמלי 10 כיווני מחומם עם תמיכה לומברית; מושב נוסע מחומם",
-        "הגה מחומם",
-        "דלת ארגז MultiPro שש־תפקודית",
-        "תא מטען קדמי חשמלי (eTrunk)",
-        "עיצוב פנים After Dark",
-        "מעל 16 מערכות בטיחות וסיוע לנהג, כולל בלימת חירום בצמתים",
-        "בקרת שיוט אדפטיבית ומצלמות HD Surround Vision",
-        "כושר גרירה עד כ־5,670 ק״ג",
-        "חבילת Elevation Premium: MultiPro Midgate — פתח בין הארגז לתא הנוסעים, מצלמות HD Surround Vision, ציפוי ארגז מותז"
-      ],
-      "perf": {
-        "range_km": 660,
-        "hp": 645,
-        "dc_kw": 300,
-        "towing_kg": 5670
-      },
-      "equipment_slug": "sierra-ev-elevation",
-      "share_image": "/assets/vehicles/408805/share.jpg"
     }
   ]
 }
