@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:31:31.796Z",
+  "updated_at": "2026-12-06T16:32:42.960Z",
   "source": "google-sheet",
   "count": 23,
   "units": 25,
@@ -176,7 +176,7 @@
       "year": 2024,
       "trim": null,
       "color": "שחור",
-      "km": 107000,
+      "km": 108000,
       "price": null,
       "currency": "ILS",
       "status": "available",
