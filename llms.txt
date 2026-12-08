@@ -6,7 +6,7 @@
 מחירים אינם מתפרסמים באתר — כל רכב מוצע "לפרטים, צרו קשר".
 מותגים שהסוכנות מספקת: GMC, RAM, Mercedes-Benz, BMW, Chevrolet, Cadillac, Jeep, Ford (לא כולם במלאי בכל רגע; חלקם מובאים בהזמנה).
 
-עודכן: 2026-12-07T16:09:47.938Z · 23 רכבים בסך הכל, 17 לא מכורים.
+עודכן: 2026-12-08T17:06:09.495Z · 23 רכבים בסך הכל, 16 לא מכורים.
 
 ## דפים מרכזיים
 
@@ -46,7 +46,7 @@
 - [GMC AT4 EV 2025](https://www.yedidia-motors.com/stock/TI-GMC-AT4-EV-2025-U6UPG/): 2025 · לבן · יד שנייה · 27,000 ק״מ · זמין · יד 1
 - [GMC HUMMER EV 2X PICKUP 2026](https://www.yedidia-motors.com/stock/605015/): 2026 · לבן · חדש · נמכר
 - [GMC HUMMER EV 3X SUV 2026](https://www.yedidia-motors.com/stock/603885/): 2026 · אפור מט · חדש · זמין
-- [GMC SIERRA DENALI EV MR 2026](https://www.yedidia-motors.com/stock/416023/): 2026 · לבן פנינה · חדש · זמין · נקודת עיגון, חניה אוטומטית, הנעה מרחוק
+- [GMC SIERRA DENALI EV MR 2026](https://www.yedidia-motors.com/stock/416023/): 2026 · לבן פנינה · חדש · נמכר · נקודת עיגון, חניה אוטומטית, הנעה מרחוק
 
 ### LAND
 

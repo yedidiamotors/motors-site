@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T16:09:47.938Z",
+  "updated_at": "2026-12-08T17:06:09.495Z",
   "source": "google-sheet",
   "count": 23,
   "units": 25,
@@ -1104,7 +1104,7 @@
       "km": 0,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "חדש",
       "engine": "חשמלי",
       "drivetrain": "הנעה כפולה (AWD)",
