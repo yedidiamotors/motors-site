@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T17:06:09.495Z",
+  "updated_at": "2026-12-10T23:24:36.927Z",
   "source": "google-sheet",
   "count": 23,
   "units": 25,
@@ -756,7 +756,7 @@
       "km": 0,
       "price": null,
       "currency": "ILS",
-      "status": "available",
+      "status": "sold",
       "condition": "חדש",
       "engine": "2.0L L4 · טורבו · M254 · 255 כ״ס",
       "drivetrain": "הנעה כפולה (AWD)",
