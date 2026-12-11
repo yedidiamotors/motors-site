@@ -17,6 +17,7 @@ import { processImages, processSiteImages, imageProxyBase, authHeaders, proxyKey
 import { buildSeo } from './seo.mjs';
 import { buildShareImages } from './share.mjs';
 import { buildConfigurator } from './configurator.mjs';
+import { buildConfiguratorSeo } from './configurator-seo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'data/inventory.json');
@@ -456,6 +457,8 @@ buildSeo({ root: ROOT, payload });
 
 // "בנה לך רכב" (11/12/2026): data/configurator.json מהמערכת. כישלון לא מפיל את הבנייה.
 await buildConfigurator({ root: ROOT, vehicles });
+// עמוד לכל דגם, רשימה סטטית ב-/stock/, sitemap ו-llms.txt — כדי שגוגל ומנועי AI יראו את הקונפיגורטור
+try { buildConfiguratorSeo(ROOT); } catch (e) { console.log('SEO לקונפיגורטור דולג: ' + e.message); }
 
 const next = JSON.stringify(payload, null, 2) + '\n';
 if (unchanged) {
