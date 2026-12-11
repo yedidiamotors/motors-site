@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { processImages, processSiteImages, imageProxyBase, authHeaders, proxyKeyFromEnv, stripKey } from './images.mjs';
 import { buildSeo } from './seo.mjs';
 import { buildShareImages } from './share.mjs';
+import { buildConfigurator } from './configurator.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'data/inventory.json');
@@ -452,6 +453,9 @@ if (unchanged) payload.updated_at = prev.updated_at;
 // עמודי הרכבים, ה-sitemap ו-llms.txt נבנים בכל הרצה, גם כשאין שינוי —
 // כך שינוי בתבנית מתפשט לכל העמודים בלי להמתין לשינוי במלאי.
 buildSeo({ root: ROOT, payload });
+
+// "בנה לך רכב" (11/12/2026): data/configurator.json מהמערכת. כישלון לא מפיל את הבנייה.
+await buildConfigurator({ root: ROOT, vehicles });
 
 const next = JSON.stringify(payload, null, 2) + '\n';
 if (unchanged) {
