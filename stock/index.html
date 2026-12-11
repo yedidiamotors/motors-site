@@ -256,6 +256,28 @@ var app = document.getElementById('app');
 var mbar = document.getElementById('mbar');
 var MODELS = [], M = null, SEL = {}, EXTRAS = [];
 
+/* מדידת התעניינות (11/12/2026), בשני ערוצים:
+   1. Google Analytics — אירועי configurator_* (רק אחרי הסכמה לעוגיות; site.js מנהל את זה).
+   2. מונה עצמאי במערכת, לפאנל העובדים ("הכי נצפה" / "הכי מעניין"). אנונימי לגמרי:
+      דגם ובחירה בלבד, בלי עוגיות, בלי מזהה גולש ובלי IP. */
+var TRACK = 'https://yedidiamotors.duckdns.org/webhook/site-interest';
+var tq = [], tt = null;
+function track(event, facet, value){
+  if (!M) return;
+  var e = { event: event, model_key: M.key, make: M.make, model: M.model };
+  if (facet) { e.facet = facet; e.value = String(value).slice(0, 60); }
+  tq.push(e);
+  if (window.gtag) window.gtag('event', 'configurator_' + event, { model: M.make + ' ' + M.model, option_type: facet || undefined, option_value: value || undefined });
+  clearTimeout(tt); tt = setTimeout(flush, 1500);
+}
+function flush(){
+  if (!tq.length) return;
+  var body = JSON.stringify({ events: tq.splice(0, 20) });
+  try { fetch(TRACK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true, credentials: 'omit' }).catch(function(){}); } catch (e) {}
+}
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 
 var STATUS = {
@@ -367,6 +389,7 @@ function openModel(m, preset){
   // אפשרות אחת שמשותפת לכל הרכבים בדגם — נבחרת מעצמה (רכב בלי ערך לא נפסל בגללה)
   FACETS.forEach(function(f){ var v = values(f.k); if (v.length === 1 && M.units.every(function(u){ return u[f.k] === v[0]; })) SEL[f.k] = v[0]; });
   renderBuilder();
+  track('model_view');
   window.scrollTo({ top: document.getElementById('app').offsetTop - 10, behavior: 'smooth' });
 }
 
@@ -374,6 +397,7 @@ function pick(k, v){
   if (SEL[k] === v && values(k).length > 1) { delete SEL[k]; }
   else {
     SEL[k] = v;
+    track('option_pick', k, v);
     // בחירה שלא מסתדרת עם השאר — מנקים את מה שמתנגש, מהסוף להתחלה
     if (!matching().length) {
       EXTRAS = [];
@@ -384,7 +408,7 @@ function pick(k, v){
 }
 function toggleExtra(x){
   var i = EXTRAS.indexOf(x);
-  if (i >= 0) EXTRAS.splice(i, 1); else EXTRAS.push(x);
+  if (i >= 0) EXTRAS.splice(i, 1); else { EXTRAS.push(x); track('option_pick', 'extra', x); }
   if (!matching().length) EXTRAS = [x];
   if (!matching().length) EXTRAS = [];
   renderBuilder();
@@ -492,6 +516,7 @@ app.addEventListener('click', function(e){
   if (t.dataset.x) { toggleExtra(t.dataset.x); return; }
   if (t.dataset.go != null) { openForm(); }
 });
+app.addEventListener('click', function(e){ if (M && e.target.closest('a.btn.w')) { track('whatsapp'); flush(); } });
 document.getElementById('mbar-go').addEventListener('click', function(){ if (M) openForm(); });
 function openForm(){
   var f = document.getElementById('lf');
@@ -521,7 +546,7 @@ app.addEventListener('submit', function(e){
     .then(function(r){ return r.json().catch(function(){ return { ok: r.ok }; }); })
     .then(function(res){
       sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה';
-      if (res && res.ok) { f.classList.remove('open'); document.getElementById('lf-ok').classList.add('open'); if (window.gtag) window.gtag('event', 'generate_lead', { method: 'configurator' }); }
+      if (res && res.ok) { track('lead'); flush(); f.classList.remove('open'); document.getElementById('lf-ok').classList.add('open'); if (window.gtag) window.gtag('event', 'generate_lead', { method: 'configurator' }); }
       else err.textContent = (res && res.message_he) || 'משהו השתבש. נסו שוב או כתבו לנו בוואטסאפ.';
     })
     .catch(function(){ sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה'; err.textContent = 'אין חיבור כרגע. נסו שוב או כתבו לנו בוואטסאפ.'; });
