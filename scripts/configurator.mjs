@@ -9,11 +9,42 @@
  * כישלון כאן לא מפיל את בניית האתר: הקובץ הקודם נשאר, והעמוד ממשיך לעבוד.
  */
 
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { authHeaders, proxyKeyFromEnv, stripKey } from './images.mjs';
 
 const ORDER = { stock: 0, transit: 1, ordered: 2 };
+const ADDON_CATS = new Set(['wheels', 'tires', 'accessory', 'protection', 'other']);
+
+/* תוספות ושדרוגים שמנהל המכירות משייך בפאנל (site_addons). רק שדות מוכרים, רק קישורי https. */
+export function cleanAddons(list) {
+  const out = [];
+  for (const a of Array.isArray(list) ? list : []) {
+    if (!a || typeof a !== 'object') continue;
+    const id = String(a.id || '').trim();
+    const name = String(a.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!/^[0-9a-f-]{36}$/i.test(id) || name.length < 2 || !ADDON_CATS.has(a.cat)) continue;
+    const x = { id, cat: a.cat, name };
+    if (a.make) x.make = String(a.make).trim();
+    if (a.model) x.model = String(a.model).trim();
+    if (a.desc) x.desc = String(a.desc).replace(/\s+/g, ' ').trim().slice(0, 400);
+    if (typeof a.img === 'string' && /^https:\/\/[^\s"'<>]+$/.test(a.img)) x.img = a.img;
+    out.push(x);
+  }
+  return out;
+}
+
+/* לוגואים של מותגים שהועלו לרפו (assets/brands/<slug>.svg|png|webp). רק מה שקיים — בלי בקשות 404. */
+export function brandLogos(root) {
+  const dir = resolve(root, 'assets/brands');
+  const logos = {};
+  if (!existsSync(dir)) return logos;
+  for (const f of readdirSync(dir).sort()) {
+    const m = f.match(/^([a-z0-9-]+)\.(svg|png|webp)$/);
+    if (m && !logos[m[1]]) logos[m[1]] = '/assets/brands/' + f;
+  }
+  return logos;
+}
 
 export function configuratorUrl() {
   if (process.env.CONFIGURATOR_URL) return process.env.CONFIGURATOR_URL;
@@ -89,11 +120,13 @@ export async function buildConfigurator({ root, vehicles }) {
   }
 
   const models = groupModels(data.units, photos);
-  const payload = { updated_at: data.generated_at || new Date().toISOString(), count: models.reduce((n, m) => n + m.units.length, 0), models };
+  const addons = cleanAddons(data.addons);
+  const logos = brandLogos(root);
+  const payload = { updated_at: data.generated_at || new Date().toISOString(), count: models.reduce((n, m) => n + m.units.length, 0), models, addons, logos };
 
   let prev = null;
   try { if (existsSync(out)) prev = JSON.parse(readFileSync(out, 'utf8')); } catch {}
-  if (prev && JSON.stringify(prev.models) === JSON.stringify(models)) {
+  if (prev && JSON.stringify([prev.models, prev.addons || [], prev.logos || {}]) === JSON.stringify([models, addons, logos])) {
     console.log(`קונפיגורטור: אין שינוי (${models.length} דגמים, ${payload.count} רכבים).`);
     return true;
   }

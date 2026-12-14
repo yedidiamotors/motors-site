@@ -144,6 +144,80 @@
   .state{padding:60px 20px;text-align:center;color:var(--muted);font-weight:300}
   .state b{display:block;color:var(--fg);font-weight:500;font-size:17px;margin-bottom:6px}
 
+
+  /* אשף: פס שלבים */
+  .wiz{position:sticky;top:0;z-index:15;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);padding:12px 0 10px;margin:8px 0 6px;border-bottom:1px solid var(--line)}
+  .stepper{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .stepper::-webkit-scrollbar{display:none}
+  .stepper li{flex:1 0 auto}
+  .stepper button{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--muted-2);font-size:14px;padding:6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .stepper button:disabled{cursor:default;opacity:.55}
+  .stepper .n{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2);font-size:13px;font-weight:700;flex:none;transition:.25s}
+  .stepper li.done .n{background:var(--gold);border-color:var(--gold);color:#0b0b0c}
+  .stepper li.done button{color:var(--fg)}
+  .stepper li.cur .n{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+  .stepper li.cur button{color:var(--fg);font-weight:700}
+  .prog{height:4px;background:var(--bg-3);border-radius:4px;margin-top:10px;overflow:hidden}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-hi));border-radius:4px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .prog-t{font-size:13px;color:var(--gold);margin-top:6px;font-weight:500}
+  .ask{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;margin:22px 0 4px;animation:rise .35s ease both}
+
+  /* מותגים */
+  .brands{display:grid;gap:14px;padding:16px 0 50px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .brandc{background:linear-gradient(160deg,#18181c,#111113);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px 18px;cursor:pointer;color:inherit;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:start;transition:.2s;animation:rise .4s ease both}
+  .brandc:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .logo{display:flex;align-items:center;gap:10px;min-height:44px}
+  .logo img{height:40px;width:auto;max-width:120px;object-fit:contain}
+  .logo img + b{display:none}
+  .logo b{font-size:26px;font-weight:900;letter-spacing:.01em}
+  .brandc .sub{color:var(--muted);font-size:14px}
+
+  /* אין צילום עדיין: מציגים את שם המותג, לא רכב מומצא */
+  .nophoto{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted-2);font-size:13px;
+    background:repeating-linear-gradient(135deg,#141416 0 14px,#17171a 14px 28px)}
+  .nophoto .wm{font-size:clamp(20px,3vw,30px);font-weight:900;color:#3a3a40;letter-spacing:.04em;text-transform:uppercase}
+
+  .panel{display:flex;flex-direction:column;gap:14px;animation:rise .35s ease both}
+  .q{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px}
+  .q h3{margin:0 0 4px;font-size:19px;font-weight:800}
+  .q h4{margin:14px 0 8px;font-size:14px;color:var(--muted);font-weight:500}
+  .q p.hint{margin:0 0 12px;color:var(--muted-2);font-size:13.5px;font-weight:300}
+  .opt{flex-direction:column;align-items:flex-start;gap:0;padding:10px 16px;min-width:110px}
+  .opt.swo{flex-direction:row;align-items:center;gap:10px}
+  .opt.swo span:not(.sw){display:flex;flex-direction:column}
+  .opt span{font-weight:600}
+  .opt small{font-size:11.5px}
+  .opt[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold-soft);transform:scale(1.02)}
+  .opt .sw{width:26px;height:26px}
+  .addons{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .addon{background:var(--bg-3);border:1px solid var(--line);border-radius:12px;padding:12px;color:inherit;cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:4px;transition:.15s}
+  .addon img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:4px}
+  .addon .an{font-weight:700}
+  .addon .ad{font-size:13px;color:var(--muted-2)}
+  .addon .ac{font-size:13px;color:var(--gold);margin-top:4px}
+  .addon[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+  .btn.next{align-self:stretch;font-size:17px;min-height:54px}
+  .recap{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .recap li{background:var(--bg-3);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+  .offer .lead-form{padding-top:0}
+  .scarce{font-size:13.5px;color:#fbbf24;display:flex;align-items:center;gap:6px}
+  .scarce::before{content:"";width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 1.6s infinite}
+  .match.bump b{animation:pop .4s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+  @media (max-width: 900px){
+    .btn.next{display:none}
+    .wiz{padding:8px 0}
+    .stepper .t{display:none}
+    .stepper li.cur .t{display:inline}
+    .brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .brandc{padding:16px 14px}
+    .logo b{font-size:20px}
+  }
+  .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
   .mbar{display:none}
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted-2);font-size:14px}
   .legal-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px}
@@ -187,10 +261,11 @@
   <section class="hero">
     <div class="kicker">בנה לך רכב</div>
     <h1>מרכיבים את הרכב שלכם.<br><em>והוא כבר מחכה לכם.</em></h1>
-    <p class="lead">בוחרים דגם, גרסה, צבע ותוספות, ואנחנו מראים בדיוק אילו רכבים כאלה כבר אצלנו באולם או בדרך אלינו. בלי לחכות חצי שנה למפעל, ובלי הפתעות.</p>
+    <p class="lead">בוחרים מותג, דגם, גימור, צבע ותוספות, ואנחנו מראים בדיוק אילו רכבים כאלה כבר אצלנו באולם או בדרך אלינו. בלי לחכות חצי שנה למפעל, ובלי הפתעות.</p>
     <div class="stamp" id="stamp"></div>
   </section>
 
+  <nav class="wiz" id="wiz" aria-label="שלבי הבנייה"></nav>
   <div id="app"></div>
 
   <section class="used" id="used" hidden>
@@ -258,8 +333,13 @@
 var ENDPOINT = 'https://yedidiamotors.duckdns.org/webhook/website-lead';
 var WA = 'https://wa.me/972508991090';
 var app = document.getElementById('app');
+var nav = document.getElementById('wiz');
 var mbar = document.getElementById('mbar');
-var MODELS = [], M = null, SEL = {}, EXTRAS = [];
+
+/* מצב: מותג → דגם → גימור → צבעים → תוספות → הצעה.
+   כל שלב מציג רק מה שקיים במלאי / בדרך. */
+var MODELS = [], ADDONS = [], BRANDS = [], LOGOS = {};
+var B = null, M = null, SEL = {}, EXTRAS = [], ADD = [], STEP = 'brand';
 
 /* מדידת התעניינות (11/12/2026), בשני ערוצים:
    1. Google Analytics — אירועי configurator_* (רק אחרי הסכמה לעוגיות; site.js מנהל את זה).
@@ -268,11 +348,11 @@ var MODELS = [], M = null, SEL = {}, EXTRAS = [];
 var TRACK = 'https://yedidiamotors.duckdns.org/webhook/site-interest';
 var tq = [], tt = null;
 function track(event, facet, value){
+  if (window.gtag) window.gtag('event', 'configurator_' + event, { brand: B ? B.make : undefined, model: M ? M.make + ' ' + M.model : undefined, option_type: facet || undefined, option_value: value || undefined });
   if (!M) return;
   var e = { event: event, model_key: M.key, make: M.make, model: M.model };
   if (facet) { e.facet = facet; e.value = String(value).slice(0, 60); }
   tq.push(e);
-  if (window.gtag) window.gtag('event', 'configurator_' + event, { model: M.make + ' ' + M.model, option_type: facet || undefined, option_value: value || undefined });
   clearTimeout(tt); tt = setTimeout(flush, 1500);
 }
 function flush(){
@@ -284,6 +364,7 @@ window.addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
 
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var slug = function(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
 
 var STATUS = {
   stock:   { he: 'מחכה באולם',   many: 'מחכים באולם' },
@@ -291,7 +372,7 @@ var STATUS = {
   ordered: { he: 'הוזמן מהיצרן',  many: 'הוזמנו מהיצרן' }
 };
 
-/* צבעים בעברית → גוון להדמיה. מה שלא מוכר — אפור ניטרלי. */
+/* צבעים בעברית → גוון לעיגול הבחירה בלבד (לא צובעים תמונות מזויפות). */
 var COLORS = [
   [/בלו\s*סמוק|כחול\s*עשן/, '#5b6b7e'], [/כחול/, '#2b4a7a'], [/ירוק/, '#5d6b55'], [/אדום/, '#8e1b1b'], [/חום|קוניאק/, '#6b4a33'],
   [/סהרה|חול|בז/, '#cdbb98'], [/בטון/, '#8a8d8f'], [/כסו?ף/, '#b9bcc0'], [/אפור\s*מט/, '#55585c'], [/אפור/, '#6f7276'],
@@ -299,53 +380,31 @@ var COLORS = [
 ];
 function hex(name){ name = String(name || ''); for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0].test(name)) return COLORS[i][1]; return '#7a7d82'; }
 
-/* צללית להדמיה עד שיש תמונה אמיתית / תמונת AI מאושרת */
-function bodyOf(m){
-  var s = (m.model + ' ' + m.make).toLowerCase();
-  if (/silverado|sierra|pickup|trx|ram/.test(s)) return 'pickup';
-  if (/e-class|sedan/.test(s)) return 'sedan';
-  return 'suv';
-}
-function silhouette(kind, color){
-  var c = color || '#7a7d82';
-  var shape = {
-    pickup: 'M28 118 L28 92 Q28 64 40 64 L168 64 L176 60 L184 34 Q186 28 194 28 L262 28 Q270 28 276 34 L304 62 L372 68 Q388 70 390 86 L394 104 L394 118 Z',
-    suv:    'M28 118 L30 86 Q32 70 48 66 L96 62 L132 34 Q138 28 150 28 L300 28 Q314 28 322 38 L350 66 L374 72 Q390 76 392 92 L394 118 Z',
-    sedan:  'M28 118 L30 100 Q34 86 50 82 L116 76 L158 50 Q166 44 178 44 L276 44 Q290 44 300 52 L338 78 L376 84 Q392 88 392 102 L394 118 Z'
-  }[kind];
-  var glass = {
-    pickup: 'M190 60 L196 36 Q198 34 202 34 L258 34 Q264 34 268 38 L292 60 Z',
-    suv:    'M108 62 L140 36 Q144 34 152 34 L296 34 Q306 34 312 42 L334 62 Z',
-    sedan:  'M128 76 L164 54 Q170 50 180 50 L272 50 Q282 50 290 56 L322 78 Z'
-  }[kind];
-  var extra = kind === 'pickup' ? '<path d="M176 62 L176 108" stroke="rgba(0,0,0,.35)" stroke-width="2"/>' : '';
-  return '<svg viewBox="0 0 420 150" role="img" aria-hidden="true">' +
-    '<defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>' +
-    '<ellipse cx="210" cy="136" rx="196" ry="9" fill="rgba(0,0,0,.6)"/>' +
-    '<path d="' + shape + '" fill="' + c + '"/>' +
-    '<path d="' + shape + '" fill="url(#hl)" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/>' +
-    '<path d="' + glass + '" fill="rgba(18,22,28,.85)" stroke="rgba(255,255,255,.2)"/>' + extra +
-    '<path d="M34 100 L390 100" stroke="rgba(255,255,255,.12)" stroke-width="2"/>' +
-    '<circle cx="100" cy="118" r="23" fill="#0e0e10" stroke="#55555c" stroke-width="3"/><circle cx="100" cy="118" r="10" fill="#3a3a40"/>' +
-    '<circle cx="324" cy="118" r="23" fill="#0e0e10" stroke="#55555c" stroke-width="3"/><circle cx="324" cy="118" r="10" fill="#3a3a40"/>' +
-    '</svg>';
-}
+var CAT = { wheels: 'חישוקים', tires: 'צמיגים', accessory: 'אביזרים', protection: 'הגנה וציפוי', other: 'עוד שדרוגים' };
 
-/* השלבים. סוללה וחבילה מוצגות רק כשיש יותר מאפשרות אחת בדגם. */
+var STEPS = [
+  { k: 'brand',  t: 'מותג' },
+  { k: 'model',  t: 'דגם' },
+  { k: 'trim',   t: 'גימור' },
+  { k: 'color',  t: 'צבע' },
+  { k: 'extras', t: 'תוספות' },
+  { k: 'offer',  t: 'הצעה' }
+];
 var FACETS = [
-  { k: 'trim',    t: 'איזו גרסה?',            h: 'כל גרסה כאן קיימת אצלנו באמת.' },
-  { k: 'battery', t: 'כמה רחוק נוסעים?',      h: 'גודל הסוללה קובע את הטווח.', fmt: function(v){ return v === 'ER' ? 'טווח מוגדל (ER)' : v === 'MR' ? 'טווח רגיל (MR)' : v; } },
-  { k: 'pkg',     t: 'חבילת אבזור',            h: 'עוד קצת פינוק? בבקשה.' },
-  { k: 'ext',     t: 'באיזה צבע הוא יחכה לכם?', h: 'צבע שלא קיים בגרסה שבחרתם מופיע מעומעם. לחיצה עליו תעביר לגרסה שבה הוא כן קיים.', sw: true },
-  { k: 'int',     t: 'ומבפנים?',               h: 'צבע הריפוד והפנים.', sw: true }
+  { k: 'trim',    s: 'trim',  t: 'איזו רמת גימור?',        h: 'כל גימור כאן קיים אצלנו באמת, במלאי או בדרך.' },
+  { k: 'battery', s: 'trim',  t: 'כמה רחוק נוסעים?',       h: 'גודל הסוללה קובע את הטווח.', fmt: function(v){ return v === 'ER' ? 'טווח מוגדל (ER)' : v === 'MR' ? 'טווח רגיל (MR)' : v; } },
+  { k: 'pkg',     s: 'trim',  t: 'חבילת אבזור',             h: 'עוד קצת פינוק? בבקשה.' },
+  { k: 'ext',     s: 'color', t: 'באיזה צבע הוא יחכה לכם?', h: 'צבע מעומעם לא קיים בגימור שבחרתם. לחיצה עליו תעביר לגימור שבו הוא כן קיים.', sw: true },
+  { k: 'int',     s: 'color', t: 'ומבפנים?',                h: 'צבע הריפוד והפנים.', sw: true }
 ];
 
+/* ---------- עזרי מלאי ---------- */
 function fits(u, sel, skip){
   for (var k in sel) if (k !== skip && sel[k] != null && u[k] !== sel[k]) return false;
   if (skip !== '__extras') for (var i = 0; i < EXTRAS.length; i++) if ((u.extras || []).indexOf(EXTRAS[i]) < 0) return false;
   return true;
 }
-function matching(){ return M.units.filter(function(u){ return fits(u, SEL); }); }
+function matching(){ return M ? M.units.filter(function(u){ return fits(u, SEL); }) : []; }
 function values(k){
   var seen = {}, out = [];
   M.units.forEach(function(u){ if (u[k] != null && !seen[u[k]]) { seen[u[k]] = 1; out.push(u[k]); } });
@@ -361,41 +420,128 @@ function availText(c, short){
   ['stock','transit','ordered'].forEach(function(s){ if (c[s]) bits.push(c[s] + ' ' + (c[s] > 1 ? STATUS[s].many : STATUS[s].he)); });
   return bits.join(short ? ' · ' : ', ');
 }
+function chips(c){
+  return ['stock','transit','ordered'].filter(function(s){ return c[s]; })
+    .map(function(s){ return '<span class="chip ' + s + '">' + c[s] + ' ' + (c[s] > 1 ? STATUS[s].many : STATUS[s].he) + '</span>'; }).join('');
+}
+function facetsOf(step){
+  return FACETS.filter(function(f){
+    if (f.s !== step) return false;
+    var v = values(f.k);
+    if (v.length > 1) return true;
+    // צבע יחיד מוצג רק אם הוא באמת קיים ברכבים שנשארו אחרי הבחירות
+    return v.length === 1 && f.sw && M.units.some(function(u){ return u[f.k] === v[0] && fits(u, SEL, f.k); });
+  });
+}
+function invExtras(){
+  var all = [];
+  M.units.forEach(function(u){ (u.extras || []).forEach(function(x){ if (all.indexOf(x) < 0) all.push(x); }); });
+  return all;
+}
+function addonsFor(m){
+  return ADDONS.filter(function(a){ return (!a.make || a.make === m.make) && (!a.model || a.model === m.model); });
+}
+/* שלבים שאין בהם מה לבחור בדגם הזה מדלגים עליהם */
+function liveSteps(){
+  return STEPS.filter(function(s){
+    if (!M || s.k === 'brand' || s.k === 'model' || s.k === 'offer') return true;
+    if (s.k === 'extras') return invExtras().length || addonsFor(M).length;
+    return facetsOf(s.k).length;
+  });
+}
 
-/* ---------- מסך הדגמים ---------- */
+/* ---------- תמונה: רק צילום אמיתי. אין צללית ואין צבע מזויף ---------- */
+function photoOf(list){
+  var u = list.find(function(x){ return x.img && (!SEL.ext || x.ext === SEL.ext); }) || list.find(function(x){ return x.img; });
+  return u ? u.img : (M && M.image) || null;
+}
+function picHtml(img, alt, brand){
+  if (img) return '<img src="' + esc(img) + '" alt="' + esc(alt) + '">';
+  return '<div class="nophoto"><span class="wm">' + esc(brand) + '</span><span>הצילום של הרכב הזה בדרך לאתר</span></div>';
+}
+function logoHtml(make){
+  var s = slug(make);
+  var src = LOGOS[s];
+  return '<span class="logo">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(make) + '" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(make) + '</b></span>';
+}
+
+/* ---------- ניווט ---------- */
+function stepIndex(k){ var l = liveSteps(); for (var i = 0; i < l.length; i++) if (l[i].k === k) return i; return -1; }
+function go(k, noScroll){
+  STEP = k;
+  render();
+  syncUrl();
+  // הפס דביק, אז גוללים לתחילת התוכן ולא לפס עצמו
+  if (!noScroll) window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + scrollY - nav.offsetHeight - 12), behavior: 'smooth' });
+}
+function next(){ var l = liveSteps(), i = stepIndex(STEP); if (i >= 0 && i < l.length - 1) go(l[i + 1].k); }
+function canReach(k){
+  if (k === 'brand') return true;
+  if (k === 'model') return !!B;
+  return !!M;
+}
+
+function renderNav(){
+  var l = liveSteps(), cur = stepIndex(STEP);
+  var left = l.length - 1 - cur;
+  nav.innerHTML = '<ol class="stepper">' + l.map(function(s, i){
+    var st = i < cur ? 'done' : i === cur ? 'cur' : '';
+    var ok = canReach(s.k) && i <= cur;
+    return '<li class="' + st + '"><button type="button" data-step="' + s.k + '"' + (ok ? '' : ' disabled') + '>' +
+      '<span class="n">' + (i < cur ? '✓' : i + 1) + '</span><span class="t">' + esc(s.t) + '</span></button></li>';
+  }).join('') + '</ol>' +
+  '<div class="prog"><i style="width:' + Math.round(cur / (l.length - 1) * 100) + '%"></i></div>' +
+  '<div class="prog-t">' + (left > 1 ? 'עוד ' + left + ' צעדים ויש לכם הצעה ביד' : left === 1 ? 'עוד צעד אחד וההצעה אצלכם 🎯' : 'הגעתם! עוד שם וטלפון וזהו') + '</div>';
+}
+
+function render(){
+  renderNav();
+  if (STEP === 'brand') return renderBrands();
+  if (STEP === 'model') return renderModels();
+  renderBuilder();
+}
+
+/* ---------- 1. מותג ---------- */
+function renderBrands(){
+  B = null; M = null; mbar.hidden = true;
+  app.innerHTML = '<h2 class="ask">איזה מותג עושה לכם את זה?</h2>' +
+    '<div class="brands">' + BRANDS.map(function(b, i){
+      return '<button class="brandc" type="button" data-b="' + i + '">' + logoHtml(b.make) +
+        '<span class="sub">' + b.models.length + (b.models.length > 1 ? ' דגמים' : ' דגם') + ' · ' + b.total + ' רכבים</span>' +
+        '<span class="avail">' + chips(b.counts) + '</span></button>';
+    }).join('') + '</div>';
+}
+
+/* ---------- 2. דגם ---------- */
 function renderModels(){
   M = null; mbar.hidden = true;
-  app.innerHTML = '<div class="models">' + MODELS.map(function(m, i){
-    var pic = m.image ? '<img src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
-                      : silhouette(bodyOf(m), hex(m.colors[0]));
-    var chips = ['stock','transit','ordered'].filter(function(s){ return m.counts[s]; })
-      .map(function(s){ return '<span class="chip ' + s + '">' + m.counts[s] + ' ' + (m.counts[s] > 1 ? STATUS[s].many : STATUS[s].he) + '</span>'; }).join('');
-    return '<button class="model" type="button" data-i="' + i + '" aria-label="להרכיב ' + esc(m.make + ' ' + m.model) + '">' +
-      '<div class="pic">' + pic + '</div>' +
-      '<div class="info"><span class="mk">' + esc(m.make) + '</span><span class="nm">' + esc(m.model) + '</span>' +
-      '<div class="avail">' + chips + '</div>' +
-      '<div class="dots">' + m.colors.slice(0, 6).map(function(c){ return '<span class="dot" title="' + esc(c) + '" style="background:' + hex(c) + '"></span>'; }).join('') + '</div>' +
-      '</div></button>';
-  }).join('') + '</div>';
+  app.innerHTML = '<h2 class="ask">איזה ' + esc(B.make) + ' בא לכם?</h2>' +
+    '<div class="models">' + B.models.map(function(m){
+      var i = MODELS.indexOf(m);
+      var pic = m.image ? '<img src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
+                        : picHtml(null, '', m.make);
+      return '<button class="model" type="button" data-m="' + i + '" aria-label="להרכיב ' + esc(m.make + ' ' + m.model) + '">' +
+        '<div class="pic">' + pic + '</div>' +
+        '<div class="info"><span class="nm">' + esc(m.model) + '</span>' +
+        '<div class="avail">' + chips(m.counts) + '</div>' +
+        '<div class="dots">' + m.colors.slice(0, 6).map(function(c){ return '<span class="dot" title="' + esc(c) + '" style="background:' + hex(c) + '"></span>'; }).join('') + '</div>' +
+        '</div></button>';
+    }).join('') + '</div>';
 }
-app.addEventListener('click', function(e){
-  var b = e.target.closest('.model[data-i]');
-  if (b) { openModel(MODELS[Number(b.dataset.i)]); }
-});
 
-/* ---------- הבונה ---------- */
-function openModel(m, preset){
-  M = m; SEL = {}; EXTRAS = [];
+function openModel(m, preset, step){
+  M = m; B = BRANDS.find(function(b){ return b.make === m.make; }); SEL = {}; EXTRAS = []; ADD = [];
   if (preset) {
     FACETS.forEach(function(f){ if (preset[f.k]) SEL[f.k] = preset[f.k]; });
     if (preset.extras) EXTRAS = preset.extras.filter(Boolean);
+    if (preset.add) ADD = preset.add.filter(function(id){ return addonsFor(m).some(function(a){ return a.id === id; }); });
     if (!matching().length) { SEL = {}; EXTRAS = []; }
   }
-  // אפשרות אחת שמשותפת לכל הרכבים בדגם — נבחרת מעצמה (רכב בלי ערך לא נפסל בגללה)
+  // אפשרות אחת שמשותפת לכל הרכבים בדגם — נבחרת מעצמה
   FACETS.forEach(function(f){ var v = values(f.k); if (v.length === 1 && M.units.every(function(u){ return u[f.k] === v[0]; })) SEL[f.k] = v[0]; });
-  renderBuilder();
   track('model_view');
-  window.scrollTo({ top: document.getElementById('app').offsetTop - 10, behavior: 'smooth' });
+  var l = liveSteps();
+  go(step && stepIndex(step) >= 0 ? step : l[2].k, !!preset);
 }
 
 function pick(k, v){
@@ -403,106 +549,142 @@ function pick(k, v){
   else {
     SEL[k] = v;
     track('option_pick', k, v);
-    // בחירה שלא מסתדרת עם השאר — מנקים את מה שמתנגש, מהסוף להתחלה
     if (!matching().length) {
       EXTRAS = [];
       for (var i = FACETS.length - 1; i >= 0 && !matching().length; i--) if (FACETS[i].k !== k) delete SEL[FACETS[i].k];
     }
   }
-  renderBuilder();
+  render(); syncUrl(); bump();
 }
 function toggleExtra(x){
   var i = EXTRAS.indexOf(x);
   if (i >= 0) EXTRAS.splice(i, 1); else { EXTRAS.push(x); track('option_pick', 'extra', x); }
   if (!matching().length) EXTRAS = [x];
   if (!matching().length) EXTRAS = [];
-  renderBuilder();
+  render(); syncUrl(); bump();
 }
+function toggleAddon(id){
+  var i = ADD.indexOf(id);
+  if (i >= 0) ADD.splice(i, 1);
+  else { ADD.push(id); var a = ADDONS.find(function(x){ return x.id === id; }); if (a) track('option_pick', 'addon', a.name); }
+  render(); syncUrl();
+}
+function bump(){ var el = document.querySelector('.match'); if (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
 
 function title(){ return M.make + ' ' + M.model; }
+function chosenAddons(){ return ADD.map(function(id){ return ADDONS.find(function(a){ return a.id === id; }); }).filter(Boolean); }
 function chosen(){
   var b = [];
   FACETS.forEach(function(f){ if (SEL[f.k] != null) b.push((f.k === 'int' ? 'פנים ' : '') + (f.fmt ? f.fmt(SEL[f.k]) : SEL[f.k])); });
-  return b.concat(EXTRAS);
+  return b.concat(EXTRAS, chosenAddons().map(function(a){ return '+ ' + a.name; }));
+}
+
+/* ---------- 3–6. הבונה ---------- */
+function facetHtml(f){
+  var vals = values(f.k);
+  return '<section class="q"><h3>' + esc(f.t) + '</h3>' + (f.h ? '<p class="hint">' + esc(f.h) + '</p>' : '') + '<div class="opts">' +
+    vals.map(function(v){
+      var ok = M.units.filter(function(u){ return u[f.k] === v && fits(u, SEL, f.k); }).length;
+      var on = SEL[f.k] === v;
+      return '<button type="button" class="opt' + (f.sw ? ' swo' : '') + (ok ? '' : ' off') + '" aria-pressed="' + on + '" data-k="' + f.k + '" data-v="' + esc(v) + '">' +
+        (f.sw ? '<span class="sw" style="background:' + hex(v) + '"></span>' : '') +
+        '<span>' + esc(f.fmt ? f.fmt(v) : v) + '</span>' + (ok ? '<small>' + ok + ' במלאי</small>' : '<small>לא בשילוב הזה</small>') + '</button>';
+    }).join('') + '</div></section>';
+}
+
+function stepBody(){
+  if (STEP === 'trim' || STEP === 'color') {
+    return facetsOf(STEP).map(facetHtml).join('');
+  }
+  if (STEP === 'extras') {
+    var out = '';
+    var inv = invExtras();
+    if (inv.length) {
+      out += '<section class="q"><h3>מה חייב להיות ברכב?</h3><p class="hint">אלה מגיעים מהמפעל. מסמנים, ונשארים רק הרכבים שיש בהם הכל.</p><div class="opts">' +
+        inv.map(function(x){
+          var on = EXTRAS.indexOf(x) >= 0;
+          var ok = M.units.filter(function(u){ return fits(u, SEL, '__extras') && (u.extras || []).indexOf(x) >= 0 && EXTRAS.every(function(e){ return (u.extras || []).indexOf(e) >= 0; }); }).length;
+          return '<button type="button" class="opt' + (ok || on ? '' : ' off') + '" aria-pressed="' + on + '" data-x="' + esc(x) + '"><span>' + (on ? '✓ ' : '+ ') + esc(x) + '</span>' + (ok ? '<small>' + ok + ' במלאי</small>' : '') + '</button>';
+        }).join('') + '</div></section>';
+    }
+    var adds = addonsFor(M);
+    if (adds.length) {
+      var cats = {};
+      adds.forEach(function(a){ (cats[a.cat] = cats[a.cat] || []).push(a); });
+      out += '<section class="q"><h3>רוצים לשדרג?</h3><p class="hint">מתקינים אצלנו לפני המסירה. מה שתסמנו ייכנס להצעה.</p>' +
+        Object.keys(CAT).filter(function(c){ return cats[c]; }).map(function(c){
+          return '<h4>' + esc(CAT[c]) + '</h4><div class="addons">' + cats[c].map(function(a){
+            var on = ADD.indexOf(a.id) >= 0;
+            return '<button type="button" class="addon" aria-pressed="' + on + '" data-a="' + esc(a.id) + '">' +
+              (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : '') +
+              '<span class="an">' + esc(a.name) + '</span>' + (a.desc ? '<span class="ad">' + esc(a.desc) + '</span>' : '') +
+              '<span class="ac">' + (on ? '✓ בהצעה' : '+ להוסיף להצעה') + '</span></button>';
+          }).join('') + '</div>';
+        }).join('') + '</section>';
+    }
+    return out;
+  }
+  if (STEP === 'offer') {
+    return '<section class="q offer"><h3>זה הרכב שלכם 🎉</h3>' +
+      '<p class="hint">משאירים שם וטלפון, ונציג חוזר אליכם עם הצעה אישית לרכב שבניתם בדיוק.</p>' +
+      '<ul class="recap">' + chosen().map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      leadForm(true) + '</section>';
+  }
+  return '';
+}
+
+function nextLabel(){
+  var l = liveSteps(), i = stepIndex(STEP);
+  if (i >= l.length - 1) return '';
+  var nx = l[i + 1];
+  return nx.k === 'offer' ? 'לקבלת הצעה ←' : 'הבא: ' + nx.t + ' ←';
 }
 
 function renderBuilder(){
   var list = matching();
   var c = countBy(list);
-  var img = (list.find(function(u){ return u.img && (!SEL.ext || u.ext === SEL.ext); }) || {}).img;
-  var shownColor = SEL.ext || (list[0] && list[0].ext) || M.colors[0];
-  var pic = img ? '<img src="' + esc(img) + '" alt="' + esc(title()) + '">'
-                : silhouette(bodyOf(M), hex(shownColor)) + '<span class="sim">הדמיה להמחשה</span>';
-
-  var steps = '', n = 0;
-  FACETS.forEach(function(f){
-    var vals = values(f.k);
-    if (!vals.length || (vals.length === 1 && !f.sw)) return;
-    n++;
-    steps += '<section class="step"><h2><span class="n">' + n + '</span>' + esc(f.t) + '</h2>' +
-      (f.h ? '<p class="hint">' + esc(f.h) + '</p>' : '') + '<div class="opts">' +
-      vals.map(function(v){
-        var ok = M.units.filter(function(u){ return u[f.k] === v && fits(u, SEL, f.k); }).length;
-        var on = SEL[f.k] === v;
-        return '<button type="button" class="opt' + (ok ? '' : ' off') + '" aria-pressed="' + on + '" data-k="' + f.k + '" data-v="' + esc(v) + '">' +
-          (f.sw ? '<span class="sw" style="background:' + hex(v) + '"></span>' : '') +
-          esc(f.fmt ? f.fmt(v) : v) + (ok ? ' <small>' + ok + '</small>' : '') + '</button>';
-      }).join('') + '</div></section>';
-  });
-
-  var allExtras = [];
-  M.units.forEach(function(u){ (u.extras || []).forEach(function(x){ if (allExtras.indexOf(x) < 0) allExtras.push(x); }); });
-  if (allExtras.length) {
-    n++;
-    steps += '<section class="step"><h2><span class="n">' + n + '</span>ומה עוד בא לכם?</h2>' +
-      '<p class="hint">מסמנים מה חייב להיות ברכב. נשארים רק הרכבים שיש בהם הכל.</p><div class="opts">' +
-      allExtras.map(function(x){
-        var on = EXTRAS.indexOf(x) >= 0;
-        var ok = M.units.filter(function(u){ return fits(u, SEL, '__extras') && (u.extras || []).indexOf(x) >= 0 && EXTRAS.every(function(e){ return (u.extras || []).indexOf(e) >= 0; }); }).length;
-        return '<button type="button" class="opt' + (ok || on ? '' : ' off') + '" aria-pressed="' + on + '" data-x="' + esc(x) + '">' + (on ? '✓ ' : '+ ') + esc(x) + (ok ? ' <small>' + ok + '</small>' : '') + '</button>';
-      }).join('') + '</div></section>';
-  }
-
+  var img = photoOf(list);
   var years = [];
   list.forEach(function(u){ if (u.year && years.indexOf(u.year) < 0) years.push(u.year); });
   years.sort();
 
-  var units = list.slice(0, 6).map(function(u){
-    return '<div class="unit"><span>' + esc([u.trim, u.ext, u.year].filter(Boolean).join(' · ')) + '</span><span class="chip ' + u.status + '">' + STATUS[u.status].he + '</span></div>';
-  }).join('') + (list.length > 6 ? '<div class="unit"><span>ועוד ' + (list.length - 6) + '…</span><span></span></div>' : '');
+  var scarce = list.length && list.length <= 3 ? '<div class="scarce">נשארו רק ' + (list.length === 1 ? 'אחד' : list.length) + ' בתצורה הזו</div>' : '';
+  var nl = nextLabel();
 
   app.innerHTML =
     '<div class="builder">' +
       '<aside class="stage" aria-live="polite">' +
-        '<div class="pic">' + pic + '</div>' +
+        '<div class="pic">' + picHtml(img, title(), M.make) + '</div>' +
         '<div class="sum">' +
           '<div class="nm">' + esc(title()) + '<small>' + esc(years.join(' / ')) + '</small></div>' +
           '<div class="picked">' + chosen().map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-          '<div class="match">' + (list.length === 1 ? 'יש לנו <b>בדיוק אחד כזה</b>: ' + esc(availText(c)) + '. כדאי למהר 😉'
-                                                    : 'יש לנו <b>' + list.length + ' כאלה</b>: ' + esc(availText(c)) + '.') + '</div>' +
-          '<div class="units">' + units + '</div>' +
-          '<div class="cta"><button class="btn p" type="button" data-go>שמרו לי אותו</button>' +
-            '<a class="btn w" href="' + waUrl(list) + '" target="_blank" rel="noopener">וואטסאפ</a></div>' +
-          leadForm() +
+          '<div class="match">' + (list.length === 1 ? 'יש לנו <b>בדיוק אחד כזה</b>: ' + esc(availText(c)) + '.'
+                                                    : 'יש לנו <b>' + list.length + ' כאלה</b>: ' + esc(availText(c)) + '.') + '</div>' + scarce +
+          (STEP !== 'offer' ? '<div class="cta"><button class="btn p" type="button" data-step="offer">שמרו לי אותו</button>' +
+            '<a class="btn w" href="' + waUrl(list) + '" target="_blank" rel="noopener">וואטסאפ</a></div>' : '') +
         '</div>' +
       '</aside>' +
-      '<div class="steps"><button class="back" type="button" data-back>→ לכל הדגמים</button>' + steps +
-        '<section class="step"><h2>המחיר?</h2><p class="hint" style="margin:0">הצעה אישית, ישירות אליכם. משאירים שם וטלפון ונחזור עם הצעה שקשה לסרב לה.</p></section>' +
+      '<div class="steps">' +
+        '<button class="back" type="button" data-step="model">→ לכל הדגמים של ' + esc(M.make) + '</button>' +
+        '<div class="panel">' + stepBody() + '</div>' +
+        (nl ? '<button class="btn p next" type="button" data-next>' + esc(nl) + '</button>' : '') +
       '</div>' +
     '</div>';
 
   document.getElementById('mbar-t').innerHTML = '<b>' + esc(title()) + '</b>' + list.length + ' מתאימים · ' + esc(availText(c, true));
+  var go2 = document.getElementById('mbar-go');
+  go2.textContent = STEP === 'offer' ? 'שלחו לי הצעה' : (nl ? nl.replace(' ←', '') : 'לקבלת הצעה');
   mbar.hidden = false;
-  syncUrl();
 }
 
-function leadForm(){
-  return '<form class="lead-form" id="lf" novalidate>' +
+function leadForm(open){
+  return '<form class="lead-form' + (open ? ' open' : '') + '" id="lf" novalidate>' +
     '<input name="name" autocomplete="name" placeholder="שם מלא" aria-label="שם מלא" required>' +
     '<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="טלפון" aria-label="טלפון" required>' +
-    '<input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+    '<input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">' +
     '<div class="err" id="lf-err" role="alert"></div>' +
     '<button class="btn p" type="submit">שלחו לי הצעה</button>' +
+    '<a class="btn w" href="' + waUrl(matching()) + '" target="_blank" rel="noopener">מעדיפים וואטסאפ?</a>' +
     '</form><div class="thanks" id="lf-ok"><b>מעולה, קיבלנו!</b>נציג יחזור אליכם בהקדם עם הצעה לרכב שבניתם.</div>';
 }
 function summaryText(list){
@@ -513,23 +695,28 @@ function waUrl(list){
   return WA + '?text=' + encodeURIComponent('היי! בניתי באתר ' + title() + ' (' + chosen().join(', ') + ') ואשמח להצעה. מזהי רכב: ' + list.slice(0, 6).map(function(u){ return u.sid; }).join(', '));
 }
 
+/* ---------- אירועים ---------- */
+nav.addEventListener('click', function(e){
+  var t = e.target.closest('button[data-step]');
+  if (t && !t.disabled) go(t.dataset.step);
+});
 app.addEventListener('click', function(e){
   var t = e.target.closest('button');
-  if (!t || !M) return;
-  if (t.dataset.back != null) { history.replaceState(null, '', location.pathname); renderModels(); return; }
+  if (!t) return;
+  if (t.dataset.b != null) { B = BRANDS[Number(t.dataset.b)]; if (window.gtag) window.gtag('event', 'configurator_brand', { brand: B.make }); if (B.models.length === 1) openModel(B.models[0]); else go('model'); return; }
+  if (t.dataset.m != null) { openModel(MODELS[Number(t.dataset.m)]); return; }
+  if (t.dataset.step) { go(t.dataset.step); return; }
+  if (t.dataset.next != null) { next(); return; }
   if (t.dataset.k) { pick(t.dataset.k, t.dataset.v); return; }
   if (t.dataset.x) { toggleExtra(t.dataset.x); return; }
-  if (t.dataset.go != null) { openForm(); }
+  if (t.dataset.a) { toggleAddon(t.dataset.a); return; }
 });
 app.addEventListener('click', function(e){ if (M && e.target.closest('a.btn.w')) { track('whatsapp'); flush(); } });
-document.getElementById('mbar-go').addEventListener('click', function(){ if (M) openForm(); });
-function openForm(){
-  var f = document.getElementById('lf');
-  if (!f) return;
-  f.classList.add('open');
-  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(function(){ f.name.focus(); }, 350);
-}
+document.getElementById('mbar-go').addEventListener('click', function(){
+  if (!M) return;
+  if (STEP === 'offer') { var f = document.getElementById('lf'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function(){ f.name.focus(); }, 350); } }
+  else next();
+});
 
 var sending = false;
 app.addEventListener('submit', function(e){
@@ -557,13 +744,18 @@ app.addEventListener('submit', function(e){
     .catch(function(){ sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה'; err.textContent = 'אין חיבור כרגע. נסו שוב או כתבו לנו בוואטסאפ.'; });
 });
 
-/* קישור שמשתף בדיוק את מה שבניתם: /stock/?m=<דגם>&trim=...&ext=... */
+/* קישור שמשתף בדיוק את מה שבניתם: /stock/?m=<דגם>&s=<שלב>&trim=...&ext=...&a=<תוספות> */
 function syncUrl(){
   var p = new URLSearchParams();
-  p.set('m', M.key);
-  FACETS.forEach(function(f){ if (SEL[f.k] != null && values(f.k).length > 1) p.set(f.k, SEL[f.k]); });
-  if (EXTRAS.length) p.set('x', EXTRAS.join('|'));
-  history.replaceState(null, '', location.pathname + '?' + p.toString());
+  if (STEP === 'model' && B) p.set('b', slug(B.make));
+  if (M) {
+    p.set('m', M.key); p.set('s', STEP);
+    FACETS.forEach(function(f){ if (SEL[f.k] != null && values(f.k).length > 1) p.set(f.k, SEL[f.k]); });
+    if (EXTRAS.length) p.set('x', EXTRAS.join('|'));
+    if (ADD.length) p.set('a', ADD.join('|'));
+  }
+  var q = p.toString();
+  history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
 }
 
 function renderUsed(vehicles){
@@ -578,6 +770,17 @@ function renderUsed(vehicles){
   }).join('');
 }
 
+function buildBrands(){
+  var by = {};
+  MODELS.forEach(function(m){
+    var b = by[m.make] || (by[m.make] = { make: m.make, models: [], total: 0, counts: { stock: 0, transit: 0, ordered: 0 } });
+    b.models.push(m); b.total += m.units.length;
+    ['stock','transit','ordered'].forEach(function(s){ b.counts[s] += m.counts[s]; });
+  });
+  return Object.keys(by).map(function(k){ return by[k]; })
+    .sort(function(a, b){ return b.counts.stock - a.counts.stock || b.total - a.total || a.make.localeCompare(b.make); });
+}
+
 /* ---------- טעינה ---------- */
 var params = new URLSearchParams(location.search);
 Promise.all([
@@ -587,19 +790,27 @@ Promise.all([
   var d = res[0], inv = res[1];
   document.getElementById('seo').hidden = true;
   MODELS = d.models || [];
+  ADDONS = d.addons || [];
+  LOGOS = d.logos || {};
+  BRANDS = buildBrands();
   renderUsed(inv.vehicles);
   if (d.updated_at) document.getElementById('stamp').textContent = 'המלאי עודכן ' + new Date(d.updated_at).toLocaleString('he-IL', { dateStyle: 'long', timeStyle: 'short' });
   if (!MODELS.length) { app.innerHTML = '<div class="state"><b>רגע, המלאי מתעדכן</b>דברו איתנו ונספר מה מגיע בקרוב.</div>'; return; }
   var want = params.get('m');
   var m = want && MODELS.find(function(x){ return x.key === want; });
+  var wb = params.get('b');
   if (m) {
     var preset = {}; FACETS.forEach(function(f){ if (params.get(f.k)) preset[f.k] = params.get(f.k); });
     if (params.get('x')) preset.extras = params.get('x').split('|');
-    openModel(m, preset);
-  } else renderModels();
+    if (params.get('a')) preset.add = params.get('a').split('|');
+    openModel(m, preset, params.get('s'));
+  } else if (wb && (B = BRANDS.find(function(b){ return slug(b.make) === wb; }))) {
+    go('model', true);
+  } else go('brand', true);
   if (params.get('condition') === 'used') document.getElementById('used').scrollIntoView();
-}).catch(function(){
+}).catch(function(e){
   app.innerHTML = '<div class="state"><b>לא הצלחנו לטעון את המלאי</b>נסו לרענן, או <a href="/#lead">צרו קשר</a> ונשמח לעזור.</div>';
+  if (window.console) console.error(e);
 });
 })();
 </script>
