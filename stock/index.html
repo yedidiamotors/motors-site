@@ -27,336 +27,210 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script src="/assets/site.js" defer></script>
 <style>
-  /* שפת העיצוב של האתר הראשי: שחור/לבן, זהב #C9A24A, Karantina לכותרות, פינות חדות.
-     אזור הבנייה לבן — כמו בקונפיגורטורים של היצרנים — והקצוות כהים. */
+  /* כיוון העיצוב שאלעד בנה ב-Claude Design (14/12): כהה, במה קבועה עם תמונת הרכב באמצע,
+     צ'יפים מתחתיה, פס התקדמות למעלה ופס פעולה דביק למטה. זהב #C9A24A, Karantina + Heebo. */
   :root{
-    --bk:#000; --ink:#0b0b0c; --bg-2:#141416; --bg-3:#1b1b1e;
-    --line:#2a2a2e; --line-2:#3a3a40;
-    --fg:#fff; --muted:#a1a1aa; --muted-2:#8e8e96;
-    --paper:#fff; --paper-2:#f4f4f4; --paper-3:#ebebeb; --pline:#dcdcdc; --pink:#111; --pmuted:#666;
-    --gold:#C9A24A; --gold-hi:#d9b45e; --gold-soft:rgba(201,162,74,.14);
-    --ok:#16a34a; --transit:#2563eb; --ordered:#7c3aed;
-    --max:1280px; --ease:cubic-bezier(.2,.8,.2,1);
-    --display:"Karantina","Heebo",sans-serif;
+    --bg:#0a0a0a; --bg-2:#141414; --bg-3:#1b170d; --line:#222; --line-2:#262626; --line-3:#3a3a3a;
+    --fg:#f2f2f2; --muted:#b5b5b5; --muted-2:#8a8a8a;
+    --gold:#C9A24A; --gold-hi:#e3c27a;
+    --stock:#3ecf8e; --transit:#C9A24A; --ordered:#9aa0a8;
+    --display:"Karantina","Heebo",sans-serif; --body:"Heebo",system-ui,sans-serif;
+    --max:1200px; --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bk);color:var(--fg);font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  button{font-family:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:var(--gold)} a:hover{color:var(--gold-hi)}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button:disabled{cursor:not-allowed}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+  .skip{position:absolute;inset-inline-start:-9999px}
+  .skip:focus{inset-inline-start:12px;top:12px;z-index:99;background:var(--gold);color:#000;padding:8px 12px}
 
-  /* ---------- כותרת ---------- */
-  .top{position:relative;z-index:30;background:var(--bk);border-bottom:1px solid #1e1e1e}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-  .bar .logo-img{height:38px;width:auto}
-  .top-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;letter-spacing:.04em}
-  .top-links a{text-decoration:none;color:#e6e6e6}
-  .top-links a:hover{color:var(--gold)}
-  .top-links .hcta{background:var(--gold);color:#000;padding:11px 18px;font-weight:700}
-  .top-links .hcta:hover{background:#fff;color:#000}
-  @media (max-width:560px){ .top-links .hide-s{display:none} .bar{height:62px} .bar .logo-img{height:30px} .top-links{gap:14px} .top-links .hcta{padding:9px 14px} }
+  @keyframes ym-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes ym-pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,.55)}50%{box-shadow:0 0 0 12px rgba(201,162,74,0)}}
+  .in{animation:ym-in .4s ease both}
 
-  /* ---------- הירו ---------- */
-  .hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden;background:#0a0a0a}
-  .hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:kb 18s ease-out forwards}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.1) 78%),linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
-  .hero-in{position:relative;z-index:1;padding-top:120px;padding-bottom:64px;width:100%}
-  .kicker{color:var(--gold);font-size:13px;letter-spacing:.3em;font-weight:700;text-transform:uppercase}
-  h1{margin:10px 0 14px;font:700 clamp(54px,9vw,112px)/.92 var(--display);letter-spacing:.01em;text-wrap:balance;max-width:900px}
-  h1 em{font-style:normal;color:var(--gold)}
-  .lead{margin:0;max-width:600px;color:#d0d0d0;font-size:clamp(16px,1.6vw,20px);font-weight:300}
-  .trust{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14.5px;color:#e6e6e6}
-  .trust li{display:flex;align-items:center;gap:8px}
-  .trust li::before{content:"";width:18px;height:18px;flex:none;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
-  .hero-go{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#fff;color:#000;padding:18px 34px;font-weight:700;font-size:15px;letter-spacing:.06em;text-decoration:none;transition:.25s var(--ease)}
-  .hero-go:hover{background:var(--gold)}
-  .hero-go span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
-  .stamp{margin-top:14px;color:#9a9a9a;font-size:12.5px;font-weight:300}
+  /* ---- כותרת דביקה + התקדמות ---- */
+  .top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .in2{max-width:var(--max);margin:0 auto;padding:12px 16px 10px;display:flex;flex-direction:column;gap:10px}
+  .top .row1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .top .id{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:var(--fg)}
+  .top .id img{height:28px;width:auto;display:block}
+  .top .id i{width:1px;height:22px;background:#333;display:block}
+  .top h1{margin:0;font:700 26px/1 var(--display);letter-spacing:.02em;white-space:nowrap}
+  .top .acts{display:flex;align-items:center;gap:14px}
+  .top .lnk{color:var(--muted);text-decoration:none;font-size:14px}
+  .top .lnk:hover{color:var(--fg)}
+  .cta{min-height:44px;padding:0 16px;background:var(--gold);color:#0a0a0a;border:0;border-radius:10px;font:800 14px/1 var(--body);white-space:nowrap;transition:transform .15s,filter .2s}
+  .cta:not(:disabled):hover{transform:scale(1.03);filter:brightness(1.1)}
+  .segs{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+  .segs button{width:100%;background:none;border:0;padding:0;min-height:26px;display:flex;flex-direction:column;gap:5px;text-align:start;color:var(--muted-2)}
+  .segs button i{height:4px;width:100%;border-radius:2px;background:#2a2a2a;display:block;transition:background .4s}
+  .segs button span{font:500 11px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .segs .done button{color:var(--fg)} .segs .done i{background:var(--gold)}
+  .segs .cur button{color:var(--fg)} .segs .cur i{background:var(--fg)}
+  .msg{font:500 13px/1.3 var(--body);color:var(--gold);text-align:center;min-height:17px}
 
-  /* ---------- סטודיו (אזור הבנייה, לבן) ---------- */
-  .studio{background:var(--paper);color:var(--pink);padding-bottom:70px}
-  .wiz{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0 10px;border-bottom:1px solid var(--pline)}
-  .stepper{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-  .stepper::-webkit-scrollbar{display:none}
-  .stepper li{flex:1 0 auto}
-  .stepper button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;border-bottom:3px solid transparent;color:#9a9a9a;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 10px 10px;cursor:pointer;white-space:nowrap;transition:.2s}
-  .stepper button:disabled{cursor:default}
-  .stepper .n{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #c8c8c8;font-size:12px;transition:.3s var(--ease)}
-  .stepper li.done button{color:var(--pink)}
-  .stepper li.done .n{background:var(--pink);border-color:var(--pink);color:#fff}
-  .stepper li.done button:hover{border-bottom-color:#c8c8c8}
-  .stepper li.cur button{color:var(--pink);border-bottom-color:var(--gold)}
-  .stepper li.cur .n{background:var(--gold);border-color:var(--gold);color:#000;transform:scale(1.08)}
-  .prog{height:2px;background:var(--paper-3);margin-top:8px;overflow:hidden}
-  .prog i{display:block;height:100%;background:var(--gold);transition:width .6s var(--ease)}
-  .prog-t{font-size:12.5px;color:#8a6d27;margin-top:6px;font-weight:700;letter-spacing:.03em}
-  .ask{font:700 clamp(40px,5vw,64px)/1 var(--display);margin:40px 0 6px;animation:rise .45s var(--ease) both}
-  .ask-sub{margin:0 0 26px;color:var(--pmuted);font-size:16px;font-weight:300;animation:rise .45s .05s var(--ease) both}
+  /* ---- במה ---- */
+  main{display:block}
+  .studio{padding:18px 16px 32px;max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;gap:18px}
+  .stage{position:relative;width:100%;max-width:min(1080px,max(560px,calc((100svh - 340px) * 16 / 9)));margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+  .stage .lyr{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease;object-fit:cover}
+  .stage .lyr.cut{object-fit:contain;padding:6% 7% 8%;filter:drop-shadow(0 24px 18px rgba(0,0,0,.55))}
+  .stage .lyr.on{opacity:1}
+  .stage .floor{position:absolute;left:14%;right:14%;bottom:7%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));opacity:0;transition:opacity .7s ease}
+  .stage .floor.on{opacity:1}
+  .stage .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg-2);opacity:0;transition:opacity .7s ease}
+  .stage .ph.on{opacity:1}
+  .stage .ph b{font:700 clamp(44px,7vw,80px)/1 var(--display);color:#2c2c2c;text-align:center;padding:0 16px}
+  .stage .ph span{font-size:13px;color:var(--muted-2)}
+  .stage .sim{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.62);color:#d6d6d6;font:500 11px/1 var(--body);padding:5px 8px;border-radius:6px}
+  .stage .av{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.72);font:500 13px/1 var(--body);padding:8px 12px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;background:var(--ordered)}
+  .dot.stock{background:var(--stock)} .dot.transit{background:var(--transit)} .dot.ordered{background:var(--ordered)}
+  .stage .cap{position:absolute;bottom:12px;right:12px;left:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .stage .nm{display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+  .stage .nm small{font:700 11px/1 var(--body);letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+  .stage .nm b{font:700 40px/1 var(--display)}
+  .stage .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:55%}
+  .stage .tags span{background:rgba(0,0,0,.72);border:1px solid rgba(201,162,74,.55);font:500 12px/1 var(--body);padding:6px 9px;border-radius:999px}
 
-  /* מותגים */
-  .brands{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  .brandc{position:relative;background:var(--paper-2);border:0;padding:30px 24px 24px;cursor:pointer;color:var(--pink);min-height:190px;
-    display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;text-align:start;overflow:hidden;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);animation:rise .5s var(--ease) both}
-  .brandc::after{content:"←";position:absolute;inset-inline-end:22px;bottom:20px;font-size:22px;opacity:0;transform:translateX(10px);transition:.3s var(--ease)}
-  .brandc:hover{background:var(--pink);color:#fff;transform:translateY(-3px)}
-  .brandc:hover::after{opacity:1;transform:none;color:var(--gold)}
-  .brandc:hover .sub{color:#bdbdbd}
-  .brandc:nth-child(2){animation-delay:.04s}.brandc:nth-child(3){animation-delay:.08s}.brandc:nth-child(4){animation-delay:.12s}.brandc:nth-child(5){animation-delay:.16s}.brandc:nth-child(6){animation-delay:.2s}.brandc:nth-child(n+7){animation-delay:.24s}
-  .logo{display:flex;align-items:center;gap:10px;min-height:48px}
-  .logo img{height:46px;width:auto;max-width:150px;object-fit:contain}
-  .logo img + b{display:none}
-  .logo b{font:700 clamp(40px,4vw,52px)/.95 var(--display);letter-spacing:.01em}
-  .brandc .sub{color:var(--pmuted);font-size:13.5px;line-height:1.45;transition:.3s}
-  .avail{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border:1px solid currentColor;background:transparent}
-  .chip.stock{color:var(--ok)} .chip.transit{color:var(--transit)} .chip.ordered{color:var(--ordered)}
-  .brandc:hover .chip.stock{color:#4ade80}.brandc:hover .chip.transit{color:#93c5fd}.brandc:hover .chip.ordered{color:#c4b5fd}
+  /* ---- שאלה וצ'יפים ---- */
+  .q{display:flex;flex-direction:column;gap:14px}
+  .qh{text-align:center;display:flex;flex-direction:column;gap:6px}
+  .qh .k{font:700 12px/1 var(--body);letter-spacing:.25em;color:var(--gold)}
+  .qh h2{margin:0;font:700 46px/1 var(--display)}
+  .grp{display:flex;flex-direction:column;gap:8px}
+  .grp .gt{font:700 14px/1 var(--body);text-align:center}
+  .grp .gt span{font-weight:400;color:#a3a3a3}
+  .chips{display:flex;gap:10px;overflow-x:auto;justify-content:safe center;padding:4px 2px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .chips::-webkit-scrollbar{display:none}
+  .chips>*{scroll-snap-align:start}
+  .chip{flex:0 0 auto;min-height:60px;background:var(--bg-2);border:2px solid var(--line-2);border-radius:14px;padding:10px 16px;color:var(--fg);display:flex;align-items:center;gap:10px;text-align:start;transition:border-color .2s,transform .2s,background .2s}
+  .chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .chip[aria-pressed="true"]{border-color:var(--gold);background:var(--bg-3)}
+  .chip.off{opacity:.4}
+  .chip .tx{display:flex;flex-direction:column;gap:4px}
+  .chip .l{font:700 15px/1.2 var(--body);white-space:nowrap}
+  .chip .l.d{font:700 30px/1 var(--display)}
+  .chip .l.d2{font:700 26px/1 var(--display)}
+  .chip .s{display:flex;align-items:center;gap:5px;font:400 12px/1.2 var(--body);color:var(--muted);white-space:nowrap}
+  .chip .s .dot{width:7px;height:7px}
+  .chip .sw{position:relative;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #4a4a4a;display:block;flex:none}
+  .chip .sw.sq{border-radius:8px}
+  .chip.off .sw::after{content:"";position:absolute;top:50%;right:-3px;left:-3px;height:2px;background:#d6d6d6;transform:rotate(-45deg)}
+  .chip .lg{height:30px;width:auto;max-width:70px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
+  .chip .th{width:64px;height:40px;object-fit:contain;flex:none}
 
-  /* דגמים */
-  .models{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-  .model{background:var(--paper-2);border:0;cursor:pointer;text-align:start;color:var(--pink);padding:0;display:flex;flex-direction:column;transition:.3s var(--ease);animation:rise .5s var(--ease) both}
-  .model:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-  .model .pic{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--paper-3)}
-  .model .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-  .model:hover .pic img{transform:scale(1.05)}
-  .model .info{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
-  .model .nm{font:700 40px/1 var(--display)}
-  .model .go2{margin-top:6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--pink);border-bottom:2px solid var(--gold);align-self:flex-start;padding-bottom:2px}
-  .dots{display:flex;gap:5px}
-  .dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18)}
-
-  /* אין צילום עדיין: שם המותג, לא רכב מומצא */
-  .nophoto{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#9a9a9a;font-size:13px;
-    background:radial-gradient(120% 90% at 50% 110%,#e2e2e2 0%,#f4f4f4 60%)}
-  .nophoto .wm{font:700 clamp(46px,6vw,84px)/1 var(--display);color:#d6d6d6;letter-spacing:.02em;text-transform:uppercase}
-
-  /* בונה */
-  .builder{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding-top:28px;align-items:start}
-  .stage{position:sticky;top:96px;background:var(--paper-2);overflow:hidden}
-  .stage .pic{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--paper-3)}
-  .stage .pic img{width:100%;height:100%;object-fit:cover;animation:fadein .5s var(--ease)}
-  .stage .sum{padding:22px 26px 26px;display:flex;flex-direction:column;gap:12px}
-  .sum .nm{font:700 clamp(40px,4vw,56px)/.95 var(--display)}
-  .sum .nm small{display:block;font:400 14px/1.4 "Heebo",sans-serif;color:var(--pmuted);margin-top:6px}
-  .picked{display:flex;flex-wrap:wrap;gap:6px}
-  .picked span{font-size:12.5px;background:#fff;border:1px solid var(--pline);padding:3px 10px;font-weight:500;animation:pop .35s var(--ease)}
-  .match{font-size:17px}
-  .match b{color:var(--pink);background:linear-gradient(transparent 60%,rgba(201,162,74,.45) 0)}
-  .match.bump b{animation:pop .45s var(--ease)}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 22px;font-size:14px;font-weight:700;letter-spacing:.06em;
-    text-decoration:none;cursor:pointer;border:0;min-height:52px;flex:1 1 auto;position:relative;overflow:hidden;transition:.25s var(--ease)}
-  .btn.p{background:var(--gold);color:#000}
-  .btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);animation:shine 3.2s ease-in-out 1.2s infinite}
-  .btn.p:hover{background:var(--pink);color:#fff}
-  .btn.w{background:transparent;color:var(--pink);border:1.5px solid var(--pink)}
-  .btn.w:hover{background:#25d366;border-color:#25d366;color:#000}
-
-  .steps{display:flex;flex-direction:column;gap:14px}
-  .back{background:none;border:0;color:var(--pmuted);cursor:pointer;font-size:14px;padding:0;align-self:flex-start;font-weight:500}
-  .back:hover{color:var(--pink)}
-  .panel{display:flex;flex-direction:column;gap:30px;animation:slidein .45s var(--ease) both}
-  .q h3{margin:0 0 2px;font:700 clamp(32px,3.2vw,42px)/1 var(--display)}
-  .q h4{margin:18px 0 10px;font-size:12px;letter-spacing:.2em;color:var(--pmuted);font-weight:700;text-transform:uppercase}
-  .q p.hint{margin:4px 0 14px;color:var(--pmuted);font-size:14px;font-weight:300}
-  .opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-  .opt{position:relative;background:#fff;border:1.5px solid var(--pline);color:var(--pink);padding:16px 16px;cursor:pointer;font-size:15px;font-weight:700;
-    display:flex;align-items:center;gap:12px;min-height:60px;text-align:start;transition:border-color .2s,background .2s,transform .2s var(--ease)}
-  .opt:hover{border-color:var(--pink)}
-  .opt:active{transform:scale(.98)}
-  .opt[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
-  .opt[aria-pressed="true"]::after{content:"✓";position:absolute;top:-1px;inset-inline-end:-1px;width:22px;height:22px;background:var(--gold);color:#000;font-size:12px;display:flex;align-items:center;justify-content:center;animation:pop .35s var(--ease)}
-  .opt.off{opacity:.38;border-style:dashed}
-  .opt small{display:block;font-size:11.5px;font-weight:400;color:inherit;opacity:.7}
-  .opt .sw{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,255,255,.35)}
-  .opt[aria-pressed="true"] .sw{border-color:rgba(255,255,255,.6)}
-  .addons{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-  .addon{position:relative;background:#fff;border:1.5px solid var(--pline);padding:16px;color:var(--pink);cursor:pointer;text-align:start;display:flex;flex-direction:column;gap:4px;transition:.2s var(--ease)}
-  .addon:hover{border-color:var(--pink)}
-  .addon img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px}
-  .addon .an{font-weight:700;font-size:15px}
-  .addon .ad{font-size:13px;color:var(--pmuted)}
-  .addon .ac{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#8a6d27;margin-top:6px}
-  .addon[aria-pressed="true"]{border-color:var(--gold);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--gold)}
-  .addon[aria-pressed="true"] .ac{color:var(--pink)}
-  .btn.next{align-self:stretch;font-size:16px;min-height:60px;margin-top:6px}
-
-  /* הצעה */
-  .offer{background:var(--pink);color:#fff;padding:30px 28px;position:relative;overflow:hidden}
-  .offer::before{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(201,162,74,.35),transparent 70%)}
-  .offer h3{color:#fff;position:relative}
-  .offer p.hint{color:#bdbdbd}
-  .recap{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;position:relative}
-  .recap li{border:1px solid #3a3a3a;padding:4px 11px;font-size:13.5px;animation:pop .35s var(--ease) both}
-  .perks{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;position:relative}
-  .perks li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#e6e6e6}
-  .perks li::before{content:"✓";width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#000;font-size:12px;font-weight:700}
-  .lead-form{display:none;flex-direction:column;gap:10px;position:relative}
-  .lead-form.open{display:flex}
-  .lead-form input{font:inherit;font-size:16px;color:var(--pink);background:#fff;border:1.5px solid var(--pline);padding:14px 16px;border-radius:0}
-  .offer .lead-form input{border-color:#fff}
-  .lead-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
-  .offer .btn.w{color:#fff;border-color:#fff}
-  .err{color:#ef4444;font-size:14px;min-height:1em}
-  .offer .err{color:#fca5a5}
-  .thanks{display:none;padding:18px;background:#0f2418;border:1px solid #2c4a35;color:#bbf7d0;position:relative;animation:pop .4s var(--ease)}
-  .thanks.open{display:block}
-  .thanks b{display:block;color:#fff;font:700 30px/1 var(--display);margin-bottom:6px}
+  /* ---- הצעה ---- */
+  .offer{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  #offer-form{display:flex;flex-direction:column;gap:14px}
+  .rows{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+  .rows li{background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;padding:8px 12px;font:400 13px/1.2 var(--body)}
+  .rows li span{color:#a3a3a3}
+  .lead-form{display:flex;flex-wrap:wrap;gap:10px}
+  .lead-form label{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font:500 14px/1 var(--body)}
+  .lead-form input{min-height:54px;background:var(--bg-2);border:1px solid #333;border-radius:12px;color:var(--fg);padding:0 14px;font:400 16px var(--body)}
+  .lead-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .lead-form .err{flex:1 1 100%;color:#ff9b8a;font:500 14px/1.3 var(--body)}
+  .lead-form .err:empty{display:none}
+  .lead-form .wa{flex:1 1 100%;text-align:center;font-size:14px}
   .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
+  .fine{font:400 12px/1.4 var(--body);color:var(--muted-2);text-align:center;margin:0}
+  .thanks{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--bg-2);border:1px solid var(--gold);border-radius:16px;padding:26px}
+  .thanks.open{display:flex}
+  .thanks .k{font:700 12px/1 var(--body);letter-spacing:.25em;color:var(--gold)}
+  .thanks h2{margin:0;font:700 50px/1 var(--display)}
+  .thanks p{margin:0;font:400 16px/1.6 var(--body);color:#d6d6d6}
+  .ghost{min-height:48px;padding:0 18px;background:none;border:1px solid var(--line-3);border-radius:12px;color:#e6e6e6;font:500 15px var(--body)}
 
-  /* יד שנייה (כהה) */
-  .used{padding:70px 0 70px}
-  .used h2{margin:0 0 6px;font:700 clamp(44px,5vw,64px)/1 var(--display)}
-  .used p{margin:0 0 22px;color:var(--muted);font-weight:300}
-  .ugrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-  .ucard{background:var(--bg-2);text-decoration:none;transition:.3s var(--ease);overflow:hidden}
-  .ucard:hover{transform:translateY(-3px)}
-  .ucard .ph{aspect-ratio:4/3;background:var(--bg-3);overflow:hidden}
-  .ucard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-  .ucard:hover .ph img{transform:scale(1.05)}
-  .ucard .tx{padding:14px 16px}
-  .ucard b{display:block;font:700 28px/1 var(--display)}
-  .ucard span{color:var(--muted);font-size:13px}
+  /* ---- פס פעולה תחתון ---- */
+  .bbar{position:sticky;bottom:0;z-index:20;background:rgba(16,16,16,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line-2)}
+  .bbar[hidden]{display:none}
+  .bbar .in2{max-width:var(--max);margin:0 auto;padding:10px 16px;padding-inline-end:16px;display:flex;align-items:center;gap:10px}
+  .bbar .back{min-height:56px;padding:0 14px;background:none;border:1px solid var(--line-3);border-radius:12px;color:#e6e6e6;font:500 15px var(--body)}
+  .bbar .sum{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .bbar .sum b{font:500 14px/1.25 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bbar .sum span{display:flex;align-items:center;gap:6px;font:400 12px/1 var(--body);color:var(--muted)}
+  .bbar .go{min-height:56px;padding:0 22px;background:var(--gold);color:#0a0a0a;border:0;border-radius:12px;font:800 16px/1 var(--body);white-space:nowrap;transition:transform .15s,filter .2s}
+  .bbar .go:not(:disabled):hover{transform:scale(1.03);filter:brightness(1.1)}
+  .bbar .go:disabled{background:#2e2e2e;color:#9a9a9a}
+  .bbar .go.pulse{animation:ym-pulse 1.8s ease-in-out infinite}
 
-  .state{padding:60px 20px;text-align:center;color:var(--pmuted);font-weight:300}
-  .state b{display:block;color:var(--pink);font-weight:700;font-size:18px;margin-bottom:6px}
+  /* ---- יד שנייה, SEO, פוטר ---- */
+  .more{max-width:var(--max);margin:0 auto;padding:10px 16px 40px}
+  .used h2{font:700 40px/1 var(--display);margin:30px 0 6px}
+  .used p{color:var(--muted);margin:0 0 18px}
+  .ugrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .ucard{display:block;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);transition:border-color .2s,transform .2s}
+  .ucard:hover{border-color:var(--gold);transform:translateY(-2px);color:var(--fg)}
+  .ucard .ph{aspect-ratio:4/3;background:#111}
+  .ucard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ucard .tx{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+  .ucard .tx span{font-size:13px;color:var(--muted)}
+  .state{text-align:center;color:var(--muted);padding:30px 0}
+  .state b{display:block;color:var(--fg);font:700 30px/1.1 var(--display);margin-bottom:6px}
+  #seo h2{font:700 30px/1 var(--display)}
+  #seo li{color:var(--muted);margin:4px 0}
+  .stamp{font-size:12px;color:var(--muted-2);text-align:center}
+  footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted-2);font-size:13px}
+  footer .legal-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+  footer .legal-links a,footer .link{color:var(--muted);text-decoration:none;font-size:13px;background:none;border:0;padding:0}
+  footer .legal-links a:hover,footer .link:hover{color:var(--fg)}
 
-  .mbar{display:none}
-  footer{border-top:1px solid #1e1e1e;padding:30px 0;color:var(--muted-2);font-size:14px}
-  .legal-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px}
-  .legal-links a{color:var(--muted-2);text-decoration:none}
-  .legal-links a:hover{color:var(--fg)}
-  .legal-links button.link{background:none;border:0;color:var(--muted-2);font:inherit;cursor:pointer;padding:0}
-
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes slidein{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  @keyframes pop{0%{transform:scale(.85);opacity:.4}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
-  @keyframes shine{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
-  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-  @keyframes kb{to{transform:scale(1)}}
-  @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
-
-  @media (max-width: 900px){
-    .builder{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:110px}
-    .stage{position:relative;top:0}
-    .stage .sum .cta{display:none}
-    .stage .pic{aspect-ratio:16/9}
-    .btn.next{display:none}
-    .wiz{padding:8px 0}
-    .stepper .t{display:none}
-    .stepper li.cur .t{display:inline}
-    .mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:20;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));padding-inline-end:84px;
-      background:rgba(255,255,255,.97);color:var(--pink);backdrop-filter:blur(8px);border-top:1px solid var(--pline);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
-    .mbar[hidden]{display:none}
-    .mbar .t{flex:1;font-size:12.5px;line-height:1.35;color:var(--pmuted)}
-    .mbar .t b{color:var(--pink);display:block;font:700 24px/1 var(--display)}
-    .mbar .btn{flex:0 0 auto;padding:12px 18px;min-height:48px}
-  }
-  @media (max-width: 560px){
-    .wrap{padding:0 16px}
-    .hero{min-height:auto}
-    .hero-in{padding-top:80px;padding-bottom:40px}
-    .brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .brandc{min-height:150px;padding:20px 16px 16px}
-    .logo b{font-size:34px}
-    .models{grid-template-columns:minmax(0,1fr)}
-    .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .ask{margin-top:28px}
-    .offer{padding:24px 18px}
-  }
-
-  /* ---- builder: car in the middle, choices below (manufacturer-configurator layout) ---- */
-  .builder{display:block;padding-top:18px}
-  .builder .back{display:block;margin:0 0 6px}
-  .stage{position:relative;top:auto;background:none;overflow:visible;text-align:center}
-  .stage .nm{font:700 clamp(34px,4vw,58px)/1 var(--display);margin:0;display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap}
-  .stage .nm small{font:400 15px/1 var(--body,inherit);color:var(--pmuted);letter-spacing:.08em}
-  .stage .pic{aspect-ratio:auto;height:min(48vh,520px);margin:6px auto 0;max-width:1100px;background:radial-gradient(ellipse 60% 18% at 50% 92%,rgba(0,0,0,.16),transparent 70%),linear-gradient(#fff,#f1f1f1);display:flex;align-items:center;justify-content:center}
-  .stage .pic img{width:100%;height:100%;object-fit:contain;animation:fadein .5s var(--ease)}
-  .stage .pic .nophoto{width:100%;height:100%}
-  .stage .sim{position:absolute;bottom:12px;inset-inline-start:12px;font-size:11.5px;letter-spacing:.08em;background:rgba(255,255,255,.85);padding:3px 9px;color:var(--pmuted)}
-  .stage .sum{padding:14px 0 4px;align-items:center;gap:8px}
-  .stage .picked{justify-content:center}
-  .steps{max-width:920px;margin:0 auto;padding-top:18px;border-top:1px solid var(--pline)}
-  .panel{gap:22px}
-  .q{text-align:center}
-  .q h3{font-size:clamp(24px,2.4vw,30px)}
-  .q .hint{margin-inline:auto}
-  .q h4{text-align:center}
-  .opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-  .opt{border-radius:999px;padding:11px 20px;font-size:14.5px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
-  .opt small{display:none}
-  .opt.swo{flex-direction:column;border:0;background:none;padding:4px 6px;border-radius:0;min-width:84px;gap:8px;font-weight:600;font-size:13px}
-  .opt.swo .sw{width:54px;height:54px;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
-  .opt.swo:hover .sw{transform:scale(1.06)}
-  .opt.swo[aria-pressed="true"]{background:none;color:var(--pink)}
-  .opt.swo[aria-pressed="true"] .sw{outline-color:var(--gold)}
-  .opt.swo[aria-pressed="true"]::after{display:none}
-  .opt.swo.off{border:0}
-  .opt.swo.off .sw{opacity:.5}
-  .addons{justify-content:center}
-  .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 10px}
-  .acts .btn{min-width:200px}
-  .acts .next{order:-1}
   @media (max-width:760px){
-    .builder{padding-bottom:110px}
-    .stage{position:sticky;top:var(--navh,64px);z-index:5;background:#fff;margin-inline:-16px;padding:4px 16px 0;box-shadow:0 10px 18px -16px rgba(0,0,0,.35)}
-    .stage .nm{font-size:24px;gap:8px}
-    .stage .pic{height:26vh;min-height:160px}
-    .stage .sum{padding:6px 0 8px}
-    .stage .match,.stage .sum .avail{display:none}
-    .stage .picked span{font-size:11.5px}
-    .opt{padding:10px 16px;font-size:14px}
-    .opt.swo{min-width:70px}
-    .opt.swo .sw{width:46px;height:46px}
-    .acts .btn{min-width:0;flex:1 1 100%}
-    .acts .btn.p[data-step],.acts .btn.w{display:none}
+    .top .id i,.top .lnk{display:none}
+    .top h1{font-size:22px}
+    .top .id img{height:24px}
+    .segs span{font-size:10px!important}
+    .stage{border-radius:14px}
+    .stage .nm b{font-size:30px}
+    .stage .tags{display:none}
+    .qh h2{font-size:36px}
+    .chip{min-height:54px;padding:8px 12px}
+    .chip .l.d{font-size:26px}
+    .bbar .in2{padding-inline-end:80px}
+    .bbar .back{min-height:50px;padding:0 10px}
+    .bbar .go{min-height:50px;padding:0 14px;font-size:15px}
   }
-  img.cut{object-fit:contain!important;filter:drop-shadow(0 18px 14px rgba(0,0,0,.22))}
-  .model .pic img.cut{padding:14px 18px 6px;background:radial-gradient(ellipse 60% 16% at 50% 90%,rgba(0,0,0,.14),transparent 70%),linear-gradient(#fff,#efefef)}
-  .stage .pic img.cut{width:88%;height:92%}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#build">דילוג לבנייה</a>
 <header class="top">
-  <div class="wrap bar">
-    <a href="/" aria-label="ידידיה מוטורס — דף הבית"><img class="logo-img" src="/assets/design/logo.webp" alt="ידידיה מוטורס" width="160" height="38"></a>
-    <nav class="top-links" aria-label="ניווט">
-      <a class="hide-s" href="#used">יד שנייה</a>
-      <a class="hide-s" href="/">לאתר הראשי</a>
-      <a class="hcta" href="https://wa.me/972508991090" target="_blank" rel="noopener">וואטסאפ</a>
-    </nav>
+  <div class="in2">
+    <div class="row1">
+      <a class="id" href="/" aria-label="ידידיה מוטורס — דף הבית"><img src="/assets/design/logo.webp" alt="ידידיה מוטורס" width="118" height="28"><i aria-hidden="true"></i><h1>בנה את הרכב שלך</h1></a>
+      <div class="acts">
+        <a class="lnk" href="#used">יד שנייה</a>
+        <a class="lnk" href="/">לאתר הראשי</a>
+        <button class="cta" type="button" id="getq">קבלו הצעה</button>
+      </div>
+    </div>
+    <ol class="segs" id="wiz" aria-label="שלבי הבנייה"></ol>
+    <div class="msg" id="msg" aria-live="polite"></div>
   </div>
 </header>
 
-<section class="hero" aria-labelledby="h1">
-  <img class="bgimg" src="/assets/site/hero-2.webp" alt="" fetchpriority="high">
-  <div class="wrap hero-in">
-    <div class="kicker">בנה לך רכב</div>
-    <h1 id="h1">מרכיבים את הרכב שלכם.<br><em>והוא כבר מחכה לכם.</em></h1>
-    <p class="lead">בוחרים מותג, דגם, גימור, צבע ותוספות, ואנחנו מראים בדיוק אילו רכבים כאלה כבר אצלנו באולם או בדרך אלינו. בלי לחכות חצי שנה למפעל, ובלי הפתעות.</p>
-    <ul class="trust">
-      <li>רק רכבים שבאמת במלאי או בדרך</li>
-      <li>הצעה אישית, בלי התחייבות</li>
-      <li>אולם תצוגה בקרית אתא</li>
-    </ul>
-    <a class="hero-go" href="#build">מתחילים לבנות <span aria-hidden="true">↓</span></a>
-    <div class="stamp" id="stamp"></div>
-  </div>
-</section>
-
 <main id="main" tabindex="-1">
  <div class="studio" id="build">
- <div class="wrap">
-  <nav class="wiz" id="wiz" aria-label="שלבי הבנייה"></nav>
+  <div class="stage" id="stage" role="img" aria-label="ידידיה מוטורס">
+    <div class="floor" id="floor"></div>
+    <div class="ph" id="ph"><b></b><span>הצילום של הרכב הזה בדרך לאתר</span></div>
+    <span class="sim" id="sim" hidden>להמחשה</span>
+    <span class="av" id="av" hidden></span>
+    <div class="cap"><div class="nm"><small id="st-b">ידידיה מוטורס</small><b id="st-n">הרכב הבא שלכם</b></div><div class="tags" id="st-tags"></div></div>
+  </div>
   <div id="app"></div>
  </div>
- </div>
- <div class="wrap">
+ <div class="more">
+  <div class="stamp" id="stamp"></div>
 
   <section class="used" id="used" hidden>
     <h2>יד שנייה, נבדקת ומוכנה</h2>
@@ -399,10 +273,7 @@
  </div>
 </main>
 
-<div class="mbar" id="mbar" hidden>
-  <div class="t" id="mbar-t"></div>
-  <button class="btn p" type="button" id="mbar-go">שמרו לי אותו</button>
-</div>
+<div class="bbar" id="mbar" hidden><div class="in2"><button class="back" type="button" id="bk">חזרה</button><div class="sum"><b id="mbar-t"></b><span id="mbar-av"></span></div><button class="go" type="button" id="mbar-go">המשך ←</button></div></div>
 
 <footer>
   <div class="wrap">המלאי מתעדכן אוטומטית מהמערכת. התמונות המסומנות "הדמיה" הן להמחשה בלבד, והמפרט הסופי של כל רכב נמסר בהצעה. טלפון <a href="tel:+97248419413">04-8419413</a>
@@ -430,7 +301,7 @@ var mbar = document.getElementById('mbar');
 /* מצב: מותג → דגם → גימור → צבעים → תוספות → הצעה.
    כל שלב מציג רק מה שקיים במלאי / בדרך. */
 var MODELS = [], ADDONS = [], BRANDS = [], LOGOS = {};
-var B = null, M = null, SEL = {}, EXTRAS = [], ADD = [], STEP = 'brand';
+var B = null, M = null, SEL = {}, EXTRAS = [], ADD = [], STEP = 'brand', SENT = false;
 
 /* מדידת התעניינות (11/12/2026), בשני ערוצים:
    1. Google Analytics — אירועי configurator_* (רק אחרי הסכמה לעוגיות; site.js מנהל את זה).
@@ -484,11 +355,11 @@ var STEPS = [
   { k: 'offer',  t: 'הצעה' }
 ];
 var FACETS = [
-  { k: 'trim',    s: 'trim',  t: 'איזו רמת גימור?',        h: 'כל גימור כאן קיים אצלנו באמת, במלאי או בדרך.' },
-  { k: 'battery', s: 'trim',  t: 'כמה רחוק נוסעים?',       h: 'גודל הסוללה קובע את הטווח.', fmt: function(v){ return v === 'ER' ? 'טווח מוגדל (ER)' : v === 'MR' ? 'טווח רגיל (MR)' : v; } },
+  { k: 'trim',    s: 'trim',  t: 'רמת גימור',        h: 'כל גימור כאן קיים אצלנו באמת, במלאי או בדרך.' },
+  { k: 'battery', s: 'trim',  t: 'סוללה',       h: 'גודל הסוללה קובע את הטווח.', fmt: function(v){ return v === 'ER' ? 'טווח מוגדל (ER)' : v === 'MR' ? 'טווח רגיל (MR)' : v; } },
   { k: 'pkg',     s: 'trim',  t: 'חבילת אבזור',             h: 'עוד קצת פינוק? בבקשה.' },
-  { k: 'ext',     s: 'color', t: 'באיזה צבע הוא יחכה לכם?', h: 'צבע מעומעם לא קיים בגימור שבחרתם. לחיצה עליו תעביר לגימור שבו הוא כן קיים.', sw: true },
-  { k: 'int',     s: 'color', t: 'ומבפנים?',                h: 'צבע הריפוד והפנים.', sw: true }
+  { k: 'ext',     s: 'color', t: 'צבע חוץ', h: 'צבע מעומעם לא קיים בגימור שבחרתם. לחיצה עליו תעביר לגימור שבו הוא כן קיים.', sw: true },
+  { k: 'int',     s: 'color', t: 'צבע פנים',                h: 'צבע הריפוד והפנים.', sw: true }
 ];
 
 /* ---------- עזרי מלאי ---------- */
@@ -537,25 +408,14 @@ function photoOf(list){
   var u = list.find(function(x){ return x.img && (!SEL.ext || x.ext === SEL.ext); }) || list.find(function(x){ return x.img; });
   return u ? u.img : (M && M.image) || null;
 }
-function picHtml(img, alt, brand){
-  if (img) return '<img' + (/\.cut\.webp$/.test(img) ? ' class="cut"' : '') + ' src="' + esc(img) + '" alt="' + esc(alt) + '">';
-  return '<div class="nophoto"><span class="wm">' + esc(brand) + '</span><span>הצילום של הרכב הזה בדרך לאתר</span></div>';
-}
-function logoHtml(make){
-  var s = slug(make);
-  var src = LOGOS[s];
-  return '<span class="logo">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(make) + '" loading="lazy" onerror="this.remove()">' : '') + '<b>' + esc(make) + '</b></span>';
-}
-
 /* ---------- ניווט ---------- */
 function stepIndex(k){ var l = liveSteps(); for (var i = 0; i < l.length; i++) if (l[i].k === k) return i; return -1; }
 function go(k, noScroll){
   STEP = k;
   render();
   syncUrl();
-  // הפס דביק, אז גוללים לתחילת התוכן ולא לפס עצמו
-  document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
-  if (!noScroll) window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + scrollY - nav.offsetHeight - 12), behavior: 'smooth' });
+  // הכותרת דביקה: גוללים כך שהבמה והשאלה בתמונה
+  if (!noScroll) { var b = document.getElementById('build'); var h = document.querySelector('.top').offsetHeight; if (b.getBoundingClientRect().top < h || b.getBoundingClientRect().top > innerHeight * .4) window.scrollTo({ top: Math.max(0, b.getBoundingClientRect().top + scrollY - h), behavior: 'smooth' }); }
 }
 function next(){ var l = liveSteps(), i = stepIndex(STEP); if (i >= 0 && i < l.length - 1) go(l[i + 1].k); }
 function canReach(k){
@@ -564,53 +424,128 @@ function canReach(k){
   return !!M;
 }
 
+var MSG_SEL = '';
 function renderNav(){
   var l = liveSteps(), cur = stepIndex(STEP);
   var left = l.length - 1 - cur;
-  nav.innerHTML = '<ol class="stepper">' + l.map(function(s, i){
+  nav.style.setProperty('--n', l.length);
+  nav.innerHTML = l.map(function(s, i){
     var st = i < cur ? 'done' : i === cur ? 'cur' : '';
-    var ok = canReach(s.k) && i <= cur;
-    return '<li class="' + st + '"><button type="button" data-step="' + s.k + '"' + (ok ? '' : ' disabled') + '>' +
-      '<span class="n">' + (i < cur ? '✓' : i + 1) + '</span><span class="t">' + esc(s.t) + '</span></button></li>';
-  }).join('') + '</ol>' +
-  '<div class="prog"><i style="width:' + Math.round(cur / (l.length - 1) * 100) + '%"></i></div>' +
-  '<div class="prog-t">' + (left > 1 ? 'עוד ' + left + ' צעדים ויש לכם הצעה ביד' : left === 1 ? 'עוד צעד אחד וההצעה אצלכם 🎯' : 'הגעתם! עוד שם וטלפון וזהו') + '</div>';
+    var ok = canReach(s.k) && (i <= cur || (M && i <= reach()));
+    return '<li class="' + st + '"><button type="button" data-step="' + s.k + '"' + (ok ? '' : ' disabled') + ' aria-label="שלב ' + (i + 1) + ': ' + esc(s.t) + '"' + (i === cur ? ' aria-current="step"' : '') + '>' +
+      '<i></i><span>' + esc(s.t) + '</span></button></li>';
+  }).join('');
+  var m = MSG_SEL || (cur === 0 ? 'יאללה, מתחילים! עוד ' + left + ' צעדים ויש לכם הצעה ביד'
+    : left > 1 ? 'עוד ' + left + ' צעדים ויש לכם הצעה ביד'
+    : left === 1 ? 'עוד צעד אחד וההצעה אצלכם'
+    : 'כמעט שם, רק שם וטלפון');
+  document.getElementById('msg').textContent = m;
+  MSG_SEL = '';
+}
+/* עד איזה שלב אפשר לקפוץ קדימה: אחרי בחירת דגם כל השלבים פתוחים (הבחירות אופציונליות) */
+function reach(){ return M ? liveSteps().length - 1 : B ? 1 : 0; }
+
+/* ---------- במה: שכבות תמונה שמתחלפות בעמעום, המסגרת לא זזה ---------- */
+var HERO = '/assets/site/showroom-studio.webp';
+var stage = document.getElementById('stage');
+var layers = {};
+function layer(src){
+  if (layers[src]) return layers[src];
+  var im = document.createElement('img');
+  im.className = 'lyr' + (/\.cut\.webp$/.test(src) ? ' cut' : '');
+  im.alt = ''; im.decoding = 'async'; im.src = src;
+  stage.insertBefore(im, document.getElementById('ph'));
+  return (layers[src] = im);
+}
+function stagePhoto(){
+  if (M) return photoOf(matching());
+  if (B) { var w = B.models.find(function(m){ return m.image; }); return w ? w.image : null; }
+  return null;
+}
+function renderStage(){
+  var img = stagePhoto();
+  var showPh = !!M && !img;
+  var src = img || (showPh ? null : HERO);
+  if (src) layer(src);
+  Object.keys(layers).forEach(function(k){ layers[k].classList.toggle('on', k === src); });
+  var cut = !!src && /\.cut\.webp$/.test(src);
+  document.getElementById('floor').classList.toggle('on', cut);
+  var ph = document.getElementById('ph');
+  ph.classList.toggle('on', showPh);
+  ph.querySelector('b').textContent = M ? M.model : '';
+  document.getElementById('sim').hidden = !(M && img);
+  var av = document.getElementById('av');
+  var a = M ? availOf(matching())[0] : null;
+  av.hidden = !a;
+  if (a) av.innerHTML = '<span class="dot ' + a + '"></span>' + esc(STATUS[a].he);
+  document.getElementById('st-b').textContent = B ? B.make : 'ידידיה מוטורס';
+  document.getElementById('st-n').textContent = M ? M.model : B ? 'איזה ' + B.make + '?' : 'הרכב הבא שלכם';
+  var tags = M ? EXTRAS.concat(chosenAddons().map(function(x){ return x.name; })) : [];
+  document.getElementById('st-tags').innerHTML = tags.map(function(t){ return '<span class="in">+ ' + esc(t) + '</span>'; }).join('');
+  stage.setAttribute('aria-label', (M ? title() : B ? B.make : 'ידידיה מוטורס') + (img ? ' — צילום להמחשה' : ''));
+}
+
+/* ---------- פס פעולה תחתון ---------- */
+var CTA = { model: 'המשך לדגם', trim: 'המשך לגימור', color: 'לצבעים', extras: 'לתוספות', offer: 'לסיכום' };
+function renderBar(){
+  var l = liveSteps(), i = stepIndex(STEP), nx = l[i + 1];
+  var go = document.getElementById('mbar-go');
+  document.getElementById('bk').hidden = i <= 0;
+  var sum = [B && B.make, M && M.model].concat(M ? chosen() : []).filter(Boolean).join(' · ');
+  document.getElementById('mbar-t').textContent = sum || 'עוד לא בחרתם כלום. מתחילים במותג';
+  var a = M ? availOf(matching())[0] : null;
+  document.getElementById('mbar-av').innerHTML = a ? '<span class="dot ' + a + '"></span>' + esc(STATUS[a].he) : '';
+  if (STEP === 'offer') { go.textContent = 'שלחו לי הצעה ←'; go.disabled = false; go.classList.add('pulse'); }
+  else {
+    go.classList.remove('pulse');
+    go.textContent = (nx ? CTA[nx.k] || 'המשך' : 'המשך') + ' ←';
+    go.disabled = (STEP === 'brand' && !B) || (STEP === 'model' && !M);
+  }
+  mbar.hidden = SENT;
 }
 
 function render(){
   renderNav();
-  if (STEP === 'brand') return renderBrands();
-  if (STEP === 'model') return renderModels();
-  renderBuilder();
+  renderStage();
+  if (STEP === 'brand') renderBrands();
+  else if (STEP === 'model') renderModels();
+  else renderBuilder();
+  renderBar();
+}
+
+function qHead(q){
+  var l = liveSteps(), i = stepIndex(STEP);
+  return '<div class="qh"><span class="k">שלב ' + (i + 1) + ' מתוך ' + l.length + '</span><h2>' + esc(q) + '</h2></div>';
+}
+function chip(o){
+  return '<button type="button" class="chip' + (o.off ? ' off' : '') + '" aria-pressed="' + !!o.sel + '"' + o.attrs + '>' +
+    (o.pre || '') +
+    '<span class="tx"><span class="l' + (o.cls ? ' ' + o.cls : '') + '">' + (o.mark ? '✓ ' : '') + esc(o.label) + '</span>' +
+    (o.sub || o.dot ? '<span class="s">' + (o.dot ? '<span class="dot ' + o.dot + '"></span>' : '') + esc(o.sub || '') + '</span>' : '') +
+    '</span></button>';
+}
+function row(items, title, hint){
+  return '<div class="grp in">' + (title ? '<div class="gt">' + esc(title) + (hint ? ' <span>' + esc(hint) + '</span>' : '') + '</div>' : '') +
+    '<div class="chips">' + items.join('') + '</div></div>';
 }
 
 /* ---------- 1. מותג ---------- */
 function renderBrands(){
-  B = null; M = null; mbar.hidden = true;
-  app.innerHTML = '<h2 class="ask">איזה מותג עושה לכם את זה?</h2><p class="ask-sub">רק מותגים שיש לנו באולם, בדרך אלינו או בהזמנה מהיצרן.</p>' +
-    '<div class="brands">' + BRANDS.map(function(b, i){
-      return '<button class="brandc" type="button" data-b="' + i + '">' + logoHtml(b.make) +
-        '<span class="sub">' + esc(b.models.map(function(m){ return m.model; }).join(' · ')) + '</span>' +
-        '<span class="avail">' + chips(b.avail) + '</span></button>';
-    }).join('') + '</div>';
+  app.innerHTML = '<section class="q">' + qHead('איזה מותג עושה לכם את זה?') + row(BRANDS.map(function(b, i){
+    var lg = LOGOS[slug(b.make)];
+    return chip({ attrs: ' data-b="' + i + '"', sel: B === b, cls: 'd', label: b.make,
+      pre: lg ? '<img class="lg" src="' + esc(lg) + '" alt="" loading="lazy" onerror="this.remove()">' : '',
+      sub: b.models.map(function(m){ return m.model; }).join(' · ') });
+  })) + '</section>';
 }
 
 /* ---------- 2. דגם ---------- */
 function renderModels(){
-  M = null; mbar.hidden = true;
-  app.innerHTML = '<h2 class="ask">איזה ' + esc(B.make) + ' בא לכם?</h2><p class="ask-sub">בוחרים דגם, ואז מרכיבים אותו בדיוק כמו שאתם אוהבים.</p>' +
-    '<div class="models">' + B.models.map(function(m){
-      var i = MODELS.indexOf(m);
-      var pic = m.image ? '<img' + (/\.cut\.webp$/.test(m.image) ? ' class="cut"' : '') + ' src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
-                        : picHtml(null, '', m.make);
-      return '<button class="model" type="button" data-m="' + i + '" aria-label="להרכיב ' + esc(m.make + ' ' + m.model) + '">' +
-        '<div class="pic">' + pic + '</div>' +
-        '<div class="info"><span class="nm">' + esc(m.model) + '</span>' +
-        '<div class="avail">' + chips(m.avail || []) + '</div>' +
-        '<div class="dots">' + m.colors.slice(0, 6).map(function(c){ return '<span class="dot" title="' + esc(c) + '" style="background:' + hex(c) + '"></span>'; }).join('') + '</div>' +
-        '<span class="go2">להרכיב ←</span>' +
-        '</div></button>';
-    }).join('') + '</div>';
+  app.innerHTML = '<section class="q">' + qHead('איזה ' + B.make + ' הכי אתם?') + row(B.models.map(function(m){
+    var a = (m.avail || [])[0];
+    return chip({ attrs: ' data-m="' + MODELS.indexOf(m) + '"', sel: M === m, cls: 'd', label: m.model,
+      sub: a ? STATUS[a].he : '', dot: a });
+  })) + '</section>';
 }
 
 function openModel(m, preset, step){
@@ -653,7 +588,7 @@ function toggleAddon(id){
   else { ADD.push(id); var a = ADDONS.find(function(x){ return x.id === id; }); if (a) track('option_pick', 'addon', a.name); }
   render(); syncUrl();
 }
-function bump(){ var el = document.querySelector('.match'); if (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
+function bump(){}
 
 function title(){ return M.make + ' ' + M.model; }
 function chosenAddons(){ return ADD.map(function(id){ return ADDONS.find(function(a){ return a.id === id; }); }).filter(Boolean); }
@@ -664,112 +599,85 @@ function chosen(){
 }
 
 /* ---------- 3–6. הבונה ---------- */
-function facetHtml(f){
+var QS = { trim: 'בוחרים את האופי', color: 'איזה צבע מדבר אליכם?', extras: 'עכשיו החלק הכיפי' };
+function facetHtml(f, many){
   var vals = values(f.k);
-  return '<section class="q"><h3>' + esc(f.t) + '</h3>' + (f.h ? '<p class="hint">' + esc(f.h) + '</p>' : '') + '<div class="opts">' +
-    vals.map(function(v){
-      var ok = M.units.filter(function(u){ return u[f.k] === v && fits(u, SEL, f.k); }).length;
-      var on = SEL[f.k] === v;
-      return '<button type="button" class="opt' + (f.sw ? ' swo' : '') + (ok ? '' : ' off') + '" aria-pressed="' + on + '" data-k="' + f.k + '" data-v="' + esc(v) + '">' +
-        (f.sw ? '<span class="sw" style="background:' + hex(v) + '"></span>' : '') +
-        '<span>' + esc(f.fmt ? f.fmt(v) : v) + '</span>' + (ok ? '' : '<small>לא בשילוב הזה</small>') + '</button>';
-    }).join('') + '</div></section>';
+  return row(vals.map(function(v){
+    var list = M.units.filter(function(u){ return u[f.k] === v && fits(u, SEL, f.k); });
+    var a = availOf(list)[0];
+    return chip({ attrs: ' data-k="' + f.k + '" data-v="' + esc(v) + '"', sel: SEL[f.k] === v, off: !list.length,
+      cls: f.sw ? '' : 'd2', label: f.fmt ? f.fmt(v) : v,
+      pre: f.sw ? '<span class="sw' + (f.k === 'int' ? ' sq' : '') + '" style="background:' + hex(v) + '"></span>' : '',
+      sub: list.length ? STATUS[a].he : 'בשילוב אחר', dot: list.length ? a : null });
+  }), many || f.sw ? f.t.replace(/\?$/, '') : '', many || f.sw ? (SEL[f.k] != null ? '· ' + (f.fmt ? f.fmt(SEL[f.k]) : SEL[f.k]) : '') : '');
 }
 
 function stepBody(){
   if (STEP === 'trim' || STEP === 'color') {
-    return facetsOf(STEP).map(facetHtml).join('');
+    var fs = facetsOf(STEP);
+    return fs.map(function(f){ return facetHtml(f, fs.length > 1); }).join('');
   }
   if (STEP === 'extras') {
     var out = '';
     var inv = invExtras();
     if (inv.length) {
-      out += '<section class="q"><h3>מה חייב להיות ברכב?</h3><p class="hint">אלה מגיעים מהמפעל. מסמנים, ונשארים רק הרכבים שיש בהם הכל.</p><div class="opts">' +
-        inv.map(function(x){
-          var on = EXTRAS.indexOf(x) >= 0;
-          var ok = M.units.filter(function(u){ return fits(u, SEL, '__extras') && (u.extras || []).indexOf(x) >= 0 && EXTRAS.every(function(e){ return (u.extras || []).indexOf(e) >= 0; }); }).length;
-          return '<button type="button" class="opt' + (ok || on ? '' : ' off') + '" aria-pressed="' + on + '" data-x="' + esc(x) + '"><span>' + (on ? '✓ ' : '+ ') + esc(x) + '</span>' + '' + '</button>';
-        }).join('') + '</div></section>';
+      out += row(inv.map(function(x){
+        var on = EXTRAS.indexOf(x) >= 0;
+        var list = M.units.filter(function(u){ return fits(u, SEL, '__extras') && (u.extras || []).indexOf(x) >= 0 && EXTRAS.every(function(e){ return (u.extras || []).indexOf(e) >= 0; }); });
+        var a = availOf(list)[0];
+        return chip({ attrs: ' data-x="' + esc(x) + '"', sel: on, mark: on, off: !list.length && !on, label: x,
+          sub: list.length ? STATUS[a].he : 'בשילוב אחר', dot: list.length ? a : null });
+      }), 'מהמפעל', '· כמה שבא לכם');
     }
     var adds = addonsFor(M);
     if (adds.length) {
       var cats = {};
       adds.forEach(function(a){ (cats[a.cat] = cats[a.cat] || []).push(a); });
-      out += '<section class="q"><h3>רוצים לשדרג?</h3><p class="hint">מתקינים אצלנו לפני המסירה. מה שתסמנו ייכנס להצעה.</p>' +
-        Object.keys(CAT).filter(function(c){ return cats[c]; }).map(function(c){
-          return '<h4>' + esc(CAT[c]) + '</h4><div class="addons">' + cats[c].map(function(a){
-            var on = ADD.indexOf(a.id) >= 0;
-            return '<button type="button" class="addon" aria-pressed="' + on + '" data-a="' + esc(a.id) + '">' +
-              (a.img ? '<img src="' + esc(a.img) + '" alt="" loading="lazy">' : '') +
-              '<span class="an">' + esc(a.name) + '</span>' + (a.desc ? '<span class="ad">' + esc(a.desc) + '</span>' : '') +
-              '<span class="ac">' + (on ? '✓ בהצעה' : '+ להוסיף להצעה') + '</span></button>';
-          }).join('') + '</div>';
-        }).join('') + '</section>';
+      out += Object.keys(CAT).filter(function(c){ return cats[c]; }).map(function(c){
+        return row(cats[c].map(function(a){
+          var on = ADD.indexOf(a.id) >= 0;
+          return chip({ attrs: ' data-a="' + esc(a.id) + '"', sel: on, mark: on, label: a.name,
+            pre: a.img ? '<img class="th" src="' + esc(a.img) + '" alt="" loading="lazy">' : '',
+            sub: a.desc || 'מותקן אצלנו לפני המסירה' });
+        }), CAT[c], '· כמה שבא לכם');
+      }).join('');
     }
     return out;
-  }
-  if (STEP === 'offer') {
-    return '<section class="q offer"><h3>זה הרכב שלכם 🎉</h3>' +
-      '<p class="hint">משאירים שם וטלפון, ונציג חוזר אליכם עם הצעה אישית לרכב שבניתם בדיוק.</p>' +
-      '<ul class="perks"><li>הצעה אישית לרכב שבניתם</li><li>בלי שום התחייבות</li><li>חוזרים אליכם בהקדם</li></ul>' +
-      '<ul class="recap">' + chosen().map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      leadForm(true) + '</section>';
   }
   return '';
 }
 
-function nextLabel(){
-  var l = liveSteps(), i = stepIndex(STEP);
-  if (i >= l.length - 1) return '';
-  var nx = l[i + 1];
-  return nx.k === 'offer' ? 'לקבלת הצעה ←' : 'הבא: ' + nx.t + ' ←';
-}
-
 function renderBuilder(){
-  var list = matching();
-  var av = availOf(list);
-  var img = photoOf(list);
-  var years = [];
-  list.forEach(function(u){ if (u.year && years.indexOf(u.year) < 0) years.push(u.year); });
-  years.sort();
-
-  var nl = nextLabel();
-
-  var cta = STEP !== 'offer' ? '<button class="btn p" type="button" data-step="offer">שמרו לי אותו</button>' +
-    '<a class="btn w" href="' + waUrl(list) + '" target="_blank" rel="noopener">וואטסאפ</a>' : '';
-
-  app.innerHTML =
-    '<div class="builder">' +
-      '<button class="back" type="button" data-step="model">→ לכל הדגמים של ' + esc(M.make) + '</button>' +
-      '<section class="stage" aria-live="polite">' +
-        '<div class="nm">' + esc(title()) + (years.length ? '<small>' + esc(years.join(' / ')) + '</small>' : '') + '</div>' +
-        '<div class="pic">' + picHtml(img, title(), M.make) + (img ? '<span class="sim">להמחשה</span>' : '') + '</div>' +
-        '<div class="sum">' +
-          '<div class="picked">' + chosen().map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-          '<div class="match">' + (av[0] === 'stock' ? '<b>יש לנו כזה!</b> הוא מחכה לכם באולם' : av[0] === 'transit' ? '<b>יש לנו כזה!</b> הוא כבר בדרך אלינו' : '<b>אפשר להשיג כזה</b> בהזמנה מהיצרן') + '</div>' +
-        '</div>' +
-      '</section>' +
-      '<div class="steps">' +
-        '<div class="panel">' + stepBody() + '</div>' +
-        '<div class="acts">' + (nl ? '<button class="btn p next" type="button" data-next>' + esc(nl) + '</button>' : '') + cta + '</div>' +
-      '</div>' +
-    '</div>';
-
-  document.getElementById('mbar-t').innerHTML = '<b>' + esc(title()) + '</b>' + esc(availText(av));
-  var go2 = document.getElementById('mbar-go');
-  go2.textContent = STEP === 'offer' ? 'שלחו לי הצעה' : (nl ? nl.replace(' ←', '') : 'לקבלת הצעה');
-  mbar.hidden = false;
+  if (STEP === 'offer') {
+    var a = availOf(matching())[0];
+    var rows = [['רכב', title()]];
+    FACETS.forEach(function(f){ if (SEL[f.k] != null) rows.push([f.k === 'trim' ? 'גימור' : f.k === 'ext' ? 'צבע חוץ' : f.k === 'int' ? 'פנים' : f.k === 'battery' ? 'סוללה' : 'חבילה', f.fmt ? f.fmt(SEL[f.k]) : SEL[f.k]]); });
+    var ex = EXTRAS.concat(chosenAddons().map(function(x){ return x.name; }));
+    rows.push(['תוספות', ex.join(', ') || 'בלי']);
+    if (a) rows.push(['זמינות', STATUS[a].he]);
+    app.innerHTML = '<section class="offer in">' +
+      '<div id="offer-form">' + qHead('איזה רכב בניתם! לאן לשלוח את ההצעה?') +
+      '<ul class="rows">' + rows.map(function(r){ return '<li><span>' + esc(r[0]) + ':</span> ' + esc(r[1]) + '</li>'; }).join('') + '</ul>' +
+      leadForm() +
+      '<p class="fine">נשתמש בפרטים רק כדי לחזור אליכם עם הצעה. בלי ספאם, מבטיחים.</p></div>' +
+      '<div class="thanks" id="lf-ok"><span class="k">ההצעה בדרך</span><h2 id="lf-ok-h">קיבלנו!</h2>' +
+      '<p>נציג שלנו יחזור אליכם בקרוב עם הצעה לרכב שבניתם. רוצים לדבר כבר עכשיו? <a href="tel:+97248419413">04-8419413</a></p>' +
+      '<button class="ghost" type="button" data-reset>בונים עוד רכב</button></div>' +
+      '</section>';
+    return;
+  }
+  app.innerHTML = '<section class="q">' + qHead(QS[STEP] || '') + stepBody() + '</section>';
 }
 
-function leadForm(open){
-  return '<form class="lead-form' + (open ? ' open' : '') + '" id="lf" novalidate>' +
-    '<input name="name" autocomplete="name" placeholder="שם מלא" aria-label="שם מלא" required>' +
-    '<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="טלפון" aria-label="טלפון" required>' +
+function leadForm(){
+  return '<form class="lead-form" id="lf" novalidate>' +
+    '<label>שם<input name="name" autocomplete="name" placeholder="איך קוראים לכם?" required></label>' +
+    '<label>טלפון<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></label>' +
     '<input name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">' +
     '<div class="err" id="lf-err" role="alert"></div>' +
-    '<button class="btn p" type="submit">שלחו לי הצעה</button>' +
-    '<a class="btn w" href="' + waUrl(matching()) + '" target="_blank" rel="noopener">מעדיפים וואטסאפ?</a>' +
-    '</form><div class="thanks" id="lf-ok"><b>מעולה, קיבלנו!</b>נציג יחזור אליכם בהקדם עם הצעה לרכב שבניתם.</div>';
+    '<button class="hp" type="submit" tabindex="-1" aria-hidden="true">שלחו</button>' +
+    '<a class="wa btn w" href="' + waUrl(matching()) + '" target="_blank" rel="noopener">מעדיפים וואטסאפ? כתבו לנו</a>' +
+    '</form>';
 }
 function summaryText(list){
   return 'בנה לך רכב: ' + title() + ' · ' + chosen().join(' · ') +
@@ -787,19 +695,31 @@ nav.addEventListener('click', function(e){
 app.addEventListener('click', function(e){
   var t = e.target.closest('button');
   if (!t) return;
-  if (t.dataset.b != null) { B = BRANDS[Number(t.dataset.b)]; if (window.gtag) window.gtag('event', 'configurator_brand', { brand: B.make }); if (B.models.length === 1) openModel(B.models[0]); else go('model'); return; }
-  if (t.dataset.m != null) { openModel(MODELS[Number(t.dataset.m)]); return; }
-  if (t.dataset.step) { go(t.dataset.step); return; }
-  if (t.dataset.next != null) { next(); return; }
+  if (t.dataset.b != null) {
+    var nb = BRANDS[Number(t.dataset.b)];
+    if (nb !== B) { B = nb; M = null; SEL = {}; EXTRAS = []; ADD = []; }
+    if (window.gtag) window.gtag('event', 'configurator_brand', { brand: B.make });
+    if (B.models.length === 1) openModel(B.models[0]); else go('model');
+    return;
+  }
+  if (t.dataset.m != null) { var nm = MODELS[Number(t.dataset.m)]; if (nm === M) next(); else openModel(nm); return; }
+  if (t.dataset.reset != null) { SENT = false; B = null; M = null; SEL = {}; EXTRAS = []; ADD = []; go('brand'); return; }
   if (t.dataset.k) { pick(t.dataset.k, t.dataset.v); return; }
   if (t.dataset.x) { toggleExtra(t.dataset.x); return; }
   if (t.dataset.a) { toggleAddon(t.dataset.a); return; }
 });
 app.addEventListener('click', function(e){ if (M && e.target.closest('a.btn.w')) { track('whatsapp'); flush(); } });
 document.getElementById('mbar-go').addEventListener('click', function(){
-  if (!M) return;
-  if (STEP === 'offer') { var f = document.getElementById('lf'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function(){ f.name.focus(); }, 350); } }
+  if (STEP === 'offer') { var f = document.getElementById('lf'); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
   else next();
+});
+document.getElementById('bk').addEventListener('click', function(){
+  var l = liveSteps(), i = stepIndex(STEP); if (i > 0) go(l[i - 1].k);
+});
+document.getElementById('getq').addEventListener('click', function(){
+  if (M) { go('offer'); return; }
+  MSG_SEL = B ? 'קודם בוחרים דגם, ואז ההצעה אצלכם' : 'קודם בוחרים מותג ודגם, ואז ההצעה אצלכם';
+  go(B ? 'model' : 'brand');
 });
 
 var sending = false;
@@ -814,18 +734,18 @@ app.addEventListener('submit', function(e){
   err.textContent = '';
   var list = matching();
   sending = true;
-  var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח…';
+  var btn = document.getElementById('mbar-go'); btn.disabled = true; btn.textContent = 'שולח…';
   fetch(ENDPOINT, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ full_name: name, phone: phone, brand: M.make, interest: 'בנה לך רכב', message: summaryText(list), hp: f.company.value || '', page_url: location.href })
   })
     .then(function(r){ return r.json().catch(function(){ return { ok: r.ok }; }); })
     .then(function(res){
-      sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה';
-      if (res && res.ok) { track('lead'); flush(); f.classList.remove('open'); document.getElementById('lf-ok').classList.add('open'); if (window.gtag) window.gtag('event', 'generate_lead', { method: 'configurator' }); }
+      sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה ←';
+      if (res && res.ok) { track('lead'); flush(); SENT = true; document.getElementById('offer-form').hidden = true; document.getElementById('lf-ok-h').textContent = 'תודה ' + name + ', קיבלנו!'; document.getElementById('lf-ok').classList.add('open'); mbar.hidden = true; document.getElementById('msg').textContent = 'זהו, ההצעה בדרך אליכם!'; if (window.gtag) window.gtag('event', 'generate_lead', { method: 'configurator' }); }
       else err.textContent = (res && res.message_he) || 'משהו השתבש. נסו שוב או כתבו לנו בוואטסאפ.';
     })
-    .catch(function(){ sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה'; err.textContent = 'אין חיבור כרגע. נסו שוב או כתבו לנו בוואטסאפ.'; });
+    .catch(function(){ sending = false; btn.disabled = false; btn.textContent = 'שלחו לי הצעה ←'; err.textContent = 'אין חיבור כרגע. נסו שוב או כתבו לנו בוואטסאפ.'; });
 });
 
 /* קישור שמשתף בדיוק את מה שבניתם: /stock/?m=<דגם>&s=<שלב>&trim=...&ext=...&a=<תוספות> */
