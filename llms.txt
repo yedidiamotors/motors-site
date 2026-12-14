@@ -6,7 +6,7 @@
 מחירים אינם מתפרסמים באתר — כל רכב מוצע "לפרטים, צרו קשר".
 מותגים שהסוכנות מספקת: GMC, RAM, Mercedes-Benz, BMW, Chevrolet, Cadillac, Jeep, Ford (לא כולם במלאי בכל רגע; חלקם מובאים בהזמנה).
 
-עודכן: 2026-12-10T23:24:36.927Z · 23 רכבים בסך הכל, 15 לא מכורים.
+עודכן: 2026-12-10T23:24:36.927Z.
 
 ## דפים מרכזיים
 
@@ -85,16 +85,16 @@
 
 בעמוד https://www.yedidia-motors.com/stock/ בוחרים דגם, גרסה, צבע ותוספות, ורואים אילו רכבים כאלה זמינים. מחירים נמסרים בהצעה אישית.
 
-- [Chevrolet Silverado EV](https://www.yedidia-motors.com/stock/m/chevrolet-silverado-ev/): 2026 · 14 מחכים באולם, 6 בדרך אלינו, 5 הוזמנו מהיצרן · גרסאות: 2TR Premium, 3LT Premium, 3LT Plus, 3TR, 4LT, 8WT · צבעים: שחור, בלו סמוק, אפור בטון, לבן, אפור, אפור מט · תוספות: התנעה מרחוק, וו גרירה, גג פנורמי, חניה אוטומטית, סגירת ארגז
-- [GMC Sierra 2500HD](https://www.yedidia-motors.com/stock/m/gmc-sierra-2500hd/): 2026 · 6 מחכים באולם, 1 בדרך אלינו · גרסאות: AT4X, Denali Reserve · צבעים: לבן חול, אפור-כסוף מטאלי, שחור, לבן · תוספות: מדרגות חשמליות, סגירת ארגז
-- [Mercedes-Benz E-Class](https://www.yedidia-motors.com/stock/m/mercedes-benz-e-class/): 2025/2026 · 5 מחכים באולם · גרסאות: E350 4MATIC · צבעים: שחור מטאלי · תוספות: חניה אוטומטית
-- [Chevrolet Silverado 2500HD](https://www.yedidia-motors.com/stock/m/chevrolet-silverado-2500hd/): 2026 · 2 מחכים באולם, 13 בדרך אלינו · גרסאות: High Country, ZR2, ZR2 Bison · צבעים: שחור, לבן, לבן חול, אפור ירוק · תוספות: התנעה מרחוק, וו גרירה, מדרגות חשמליות
-- [GMC Hummer EV Pickup](https://www.yedidia-motors.com/stock/m/gmc-hummer-ev-pickup/): 2026 · 2 מחכים באולם, 2 הוזמנו מהיצרן · גרסאות: 2X, 3X Carbon Fiber Package · צבעים: אפור, לבן, אפור מט
-- [Land Rover Defender 110](https://www.yedidia-motors.com/stock/m/land-rover-defender-110/): 2026 · 2 מחכים באולם · גרסאות: 110 S, 110 X-Dynamic SE · צבעים: לבן, שחור
-- [RAM 1500 TRX](https://www.yedidia-motors.com/stock/m/ram-1500-trx/): 2026 · 2 מחכים באולם · גרסאות: RHO/TRX · צבעים: שחור
-- [Toyota Land Cruiser](https://www.yedidia-motors.com/stock/m/toyota-land-cruiser/): 2026 · 2 מחכים באולם · גרסאות: Premium · צבעים: לבן, סהרה
-- [GMC Hummer EV SUV](https://www.yedidia-motors.com/stock/m/gmc-hummer-ev-suv/): 2026 · 1 מחכה באולם, 1 הוזמן מהיצרן · גרסאות: 3X Carbon Fiber Package · צבעים: אפור מט, אפור
-- [GMC Sierra EV](https://www.yedidia-motors.com/stock/m/gmc-sierra-ev/): 2026 · 1 מחכה באולם, 1 הוזמן מהיצרן · גרסאות: AT4, Denali · צבעים: בלו סמוק, אפור
-- [Mercedes-Benz GLC Coupe](https://www.yedidia-motors.com/stock/m/mercedes-benz-glc-coupe/): 2025 · 1 מחכה באולם · גרסאות: GLC300 4MATIC · צבעים: אפור בטון · תוספות: חניה אוטומטית
-- [Toyota RAV4](https://www.yedidia-motors.com/stock/m/toyota-rav4/): 2026 · 1 מחכה באולם · צבעים: לבן
-- [Cadillac Escalade IQ](https://www.yedidia-motors.com/stock/m/cadillac-escalade-iq/): 2026 · 4 בדרך אלינו · גרסאות: Sport 1 · צבעים: לבן, אפור, שחור
+- [Chevrolet Silverado EV](https://www.yedidia-motors.com/stock/m/chevrolet-silverado-ev/): 2026 · יש באולם, בדרך אלינו, בהזמנה מהיצרן · גרסאות: 2TR Premium, 3LT Premium, 3LT Plus, 3TR, 4LT, 8WT · צבעים: שחור, בלו סמוק, אפור בטון, לבן, אפור, אפור מט · תוספות: התנעה מרחוק, וו גרירה, גג פנורמי, חניה אוטומטית, סגירת ארגז
+- [GMC Sierra 2500HD](https://www.yedidia-motors.com/stock/m/gmc-sierra-2500hd/): 2026 · יש באולם, בדרך אלינו · גרסאות: AT4X, Denali Reserve · צבעים: אפור-כסוף מטאלי, לבן חול, שחור, לבן · תוספות: מדרגות חשמליות, סגירת ארגז
+- [Mercedes-Benz E-Class](https://www.yedidia-motors.com/stock/m/mercedes-benz-e-class/): 2025/2026 · יש באולם · גרסאות: E350 4MATIC · צבעים: שחור מטאלי · תוספות: חניה אוטומטית
+- [Chevrolet Silverado 2500HD](https://www.yedidia-motors.com/stock/m/chevrolet-silverado-2500hd/): 2026 · יש באולם, בדרך אלינו · גרסאות: High Country, ZR2, ZR2 Bison · צבעים: לבן, שחור, אפור ירוק, לבן חול · תוספות: התנעה מרחוק, וו גרירה, מדרגות חשמליות
+- [GMC Hummer EV Pickup](https://www.yedidia-motors.com/stock/m/gmc-hummer-ev-pickup/): 2026 · יש באולם, בהזמנה מהיצרן · גרסאות: 2X, 3X Carbon Fiber Package · צבעים: אפור, לבן, אפור מט
+- [Land Rover Defender 110](https://www.yedidia-motors.com/stock/m/land-rover-defender-110/): 2026 · יש באולם · גרסאות: 110 S, 110 X-Dynamic SE · צבעים: לבן, שחור
+- [RAM 1500 TRX](https://www.yedidia-motors.com/stock/m/ram-1500-trx/): 2026 · יש באולם · גרסאות: RHO/TRX · צבעים: שחור
+- [Toyota Land Cruiser](https://www.yedidia-motors.com/stock/m/toyota-land-cruiser/): 2026 · יש באולם · גרסאות: Premium · צבעים: לבן, סהרה
+- [GMC Hummer EV SUV](https://www.yedidia-motors.com/stock/m/gmc-hummer-ev-suv/): 2026 · יש באולם, בהזמנה מהיצרן · גרסאות: 3X Carbon Fiber Package · צבעים: אפור מט, אפור
+- [GMC Sierra EV](https://www.yedidia-motors.com/stock/m/gmc-sierra-ev/): 2026 · יש באולם, בהזמנה מהיצרן · גרסאות: AT4, Denali · צבעים: בלו סמוק, אפור
+- [Mercedes-Benz GLC Coupe](https://www.yedidia-motors.com/stock/m/mercedes-benz-glc-coupe/): 2025 · יש באולם · גרסאות: GLC300 4MATIC · צבעים: אפור בטון · תוספות: חניה אוטומטית
+- [Toyota RAV4](https://www.yedidia-motors.com/stock/m/toyota-rav4/): 2026 · יש באולם · צבעים: לבן
+- [Cadillac Escalade IQ](https://www.yedidia-motors.com/stock/m/cadillac-escalade-iq/): 2026 · בדרך אלינו · גרסאות: Sport 1 · צבעים: אפור, לבן, שחור

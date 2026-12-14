@@ -79,19 +79,30 @@ export function groupModels(units, photos = {}) {
     if (!by.has(key)) by.set(key, { key, make: clean(raw.make), model: clean(raw.model), units: [] });
     by.get(key).units.push(u);
   }
+  // ללקוח לא חושפים כמויות (החלטת אלעד 14/12): יחידות זהות מאוחדות לתצורה אחת, בלי מזהה רכב,
+  // ובמקום ספירה — רק אילו סטטוסים קיימים (avail). הספירה נשארת פנימית, למיון בלבד.
   const models = [...by.values()].map(m => {
-    m.units.sort((a, b) => ORDER[a.status] - ORDER[b.status] || String(a.trim).localeCompare(String(b.trim)) || a.sid.localeCompare(b.sid));
-    const counts = { stock: 0, transit: 0, ordered: 0 };
-    m.units.forEach(u => counts[u.status]++);
-    m.counts = counts;
-    m.years = [...new Set(m.units.map(u => u.year).filter(Boolean))].sort();
-    m.colors = [...new Set(m.units.map(u => u.ext).filter(Boolean))];
-    const withImg = m.units.find(u => u.img);
-    m.image = withImg ? withImg.img : null;
-    return m;
+    const stockN = m.units.filter(u => u.status === 'stock').length, total = m.units.length;
+    const cfg = new Map();
+    for (const u of m.units) {
+      const k = JSON.stringify([u.year, u.trim, u.battery, u.pkg, u.ext, u.int, u.extras]);
+      const c = cfg.get(k);
+      if (!c) { const { sid, ...rest } = u; cfg.set(k, rest); continue; }
+      if (ORDER[u.status] < ORDER[c.status]) c.status = u.status;
+      if (!c.img && u.img) c.img = u.img;
+    }
+    const units = [...cfg.values()].sort((a, b) => ORDER[a.status] - ORDER[b.status] || String(a.trim).localeCompare(String(b.trim)) || String(a.ext).localeCompare(String(b.ext)));
+    const out = { key: m.key, make: m.make, model: m.model, units };
+    out.avail = Object.keys(ORDER).filter(s => units.some(u => u.status === s));
+    out.years = [...new Set(units.map(u => u.year).filter(Boolean))].sort();
+    out.colors = [...new Set(units.map(u => u.ext).filter(Boolean))];
+    const withImg = units.find(u => u.img);
+    out.image = withImg ? withImg.img : null;
+    Object.defineProperty(out, '_rank', { value: [stockN, total], enumerable: false });
+    return out;
   });
-  // הכי זמין קודם: יותר רכבים במלאי, ואז סך הכל
-  models.sort((a, b) => b.counts.stock - a.counts.stock || b.units.length - a.units.length || a.make.localeCompare(b.make));
+  // הכי זמין קודם (פנימי): יותר רכבים באולם, ואז סך הכל
+  models.sort((a, b) => b._rank[0] - a._rank[0] || b._rank[1] - a._rank[1] || a.make.localeCompare(b.make));
   return models;
 }
 
@@ -122,16 +133,16 @@ export async function buildConfigurator({ root, vehicles }) {
   const models = groupModels(data.units, photos);
   const addons = cleanAddons(data.addons);
   const logos = brandLogos(root);
-  const payload = { updated_at: data.generated_at || new Date().toISOString(), count: models.reduce((n, m) => n + m.units.length, 0), models, addons, logos };
+  const payload = { updated_at: data.generated_at || new Date().toISOString(), models, addons, logos };
 
   let prev = null;
   try { if (existsSync(out)) prev = JSON.parse(readFileSync(out, 'utf8')); } catch {}
   if (prev && JSON.stringify([prev.models, prev.addons || [], prev.logos || {}]) === JSON.stringify([models, addons, logos])) {
-    console.log(`קונפיגורטור: אין שינוי (${models.length} דגמים, ${payload.count} רכבים).`);
+    console.log(`קונפיגורטור: אין שינוי (${models.length} דגמים).`);
     return true;
   }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(payload, null, 2) + '\n');
-  console.log(`קונפיגורטור: נכתבו ${models.length} דגמים, ${payload.count} רכבים ל-data/configurator.json`);
+  console.log(`קונפיגורטור: נכתבו ${models.length} דגמים ל-data/configurator.json`);
   return true;
 }

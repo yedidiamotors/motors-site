@@ -1,6 +1,5 @@
 {
   "updated_at": "2026-12-11T14:10:17Z",
-  "count": 72,
   "models": [
     {
       "key": "chevrolet-silverado-ev",
@@ -8,7 +7,6 @@
       "model": "Silverado EV",
       "units": [
         {
-          "sid": "413920",
           "year": 2026,
           "status": "stock",
           "trim": "2TR",
@@ -22,7 +20,6 @@
           ]
         },
         {
-          "sid": "413538",
           "year": 2026,
           "status": "stock",
           "trim": "3LT",
@@ -37,7 +34,6 @@
           ]
         },
         {
-          "sid": "413563",
           "year": 2026,
           "status": "stock",
           "trim": "3LT",
@@ -51,7 +47,6 @@
           ]
         },
         {
-          "sid": "415561",
           "year": 2026,
           "status": "stock",
           "trim": "3LT",
@@ -66,7 +61,19 @@
           ]
         },
         {
-          "sid": "412281",
+          "year": 2026,
+          "status": "stock",
+          "trim": "3TR",
+          "battery": "MR",
+          "pkg": null,
+          "ext": "בלו סמוק",
+          "int": null,
+          "extras": [
+            "גג פנורמי",
+            "וו גרירה"
+          ]
+        },
+        {
           "year": 2026,
           "status": "stock",
           "trim": "3TR",
@@ -81,21 +88,6 @@
           ]
         },
         {
-          "sid": "415029",
-          "year": 2026,
-          "status": "stock",
-          "trim": "3TR",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "בלו סמוק",
-          "int": null,
-          "extras": [
-            "גג פנורמי",
-            "וו גרירה"
-          ]
-        },
-        {
-          "sid": "414671",
           "year": 2026,
           "status": "stock",
           "trim": "4LT",
@@ -110,7 +102,6 @@
           ]
         },
         {
-          "sid": "415689",
           "year": 2026,
           "status": "stock",
           "trim": "8WT",
@@ -121,7 +112,6 @@
           "extras": []
         },
         {
-          "sid": "415708",
           "year": 2026,
           "status": "stock",
           "trim": "8WT",
@@ -134,7 +124,6 @@
           ]
         },
         {
-          "sid": "416058",
           "year": 2026,
           "status": "stock",
           "trim": "8WT",
@@ -148,7 +137,6 @@
           ]
         },
         {
-          "sid": "417149",
           "year": 2026,
           "status": "stock",
           "trim": "8WT",
@@ -162,7 +150,6 @@
           ]
         },
         {
-          "sid": "417365",
           "year": 2026,
           "status": "stock",
           "trim": "8WT",
@@ -177,35 +164,6 @@
           ]
         },
         {
-          "sid": "417421",
-          "year": 2026,
-          "status": "stock",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": null,
-          "extras": [
-            "התנעה מרחוק",
-            "וו גרירה"
-          ]
-        },
-        {
-          "sid": "417744",
-          "year": 2026,
-          "status": "stock",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": null,
-          "extras": [
-            "התנעה מרחוק",
-            "וו גרירה"
-          ]
-        },
-        {
-          "sid": "418985",
           "year": 2026,
           "status": "transit",
           "trim": "8WT",
@@ -216,84 +174,6 @@
           "extras": []
         },
         {
-          "sid": "418998",
-          "year": 2026,
-          "status": "transit",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "420059",
-          "year": 2026,
-          "status": "transit",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "420060",
-          "year": 2026,
-          "status": "transit",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "420061",
-          "year": 2026,
-          "status": "transit",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "420062",
-          "year": 2026,
-          "status": "transit",
-          "trim": "8WT",
-          "battery": "MR",
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "412406",
-          "year": 2026,
-          "status": "ordered",
-          "trim": "3TR",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "412590",
-          "year": 2026,
-          "status": "ordered",
-          "trim": "3TR",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "412821",
           "year": 2026,
           "status": "ordered",
           "trim": "3TR",
@@ -304,18 +184,6 @@
           "extras": []
         },
         {
-          "sid": "416447",
-          "year": 2026,
-          "status": "ordered",
-          "trim": "3TR",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "419867",
           "year": 2026,
           "status": "ordered",
           "trim": "3TR",
@@ -324,13 +192,23 @@
           "ext": "אפור מט",
           "int": "שחור",
           "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "ordered",
+          "trim": "3TR",
+          "battery": null,
+          "pkg": null,
+          "ext": "לבן",
+          "int": "שחור",
+          "extras": []
         }
       ],
-      "counts": {
-        "stock": 14,
-        "transit": 6,
-        "ordered": 5
-      },
+      "avail": [
+        "stock",
+        "transit",
+        "ordered"
+      ],
       "years": [
         2026
       ],
@@ -350,20 +228,6 @@
       "model": "Sierra 2500HD",
       "units": [
         {
-          "sid": "263889",
-          "year": 2026,
-          "status": "stock",
-          "trim": "AT4X",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
-          "int": null,
-          "extras": [
-            "מדרגות חשמליות"
-          ]
-        },
-        {
-          "sid": "322486",
           "year": 2026,
           "status": "stock",
           "trim": "AT4X",
@@ -376,7 +240,18 @@
           ]
         },
         {
-          "sid": "179290",
+          "year": 2026,
+          "status": "stock",
+          "trim": "AT4X",
+          "battery": null,
+          "pkg": null,
+          "ext": "לבן חול",
+          "int": null,
+          "extras": [
+            "מדרגות חשמליות"
+          ]
+        },
+        {
           "year": 2026,
           "status": "stock",
           "trim": "Denali",
@@ -389,7 +264,6 @@
           ]
         },
         {
-          "sid": "194274",
           "year": 2026,
           "status": "stock",
           "trim": "Denali",
@@ -400,7 +274,6 @@
           "extras": []
         },
         {
-          "sid": "260573",
           "year": 2026,
           "status": "stock",
           "trim": "Denali",
@@ -414,18 +287,6 @@
           ]
         },
         {
-          "sid": "309097",
-          "year": 2026,
-          "status": "stock",
-          "trim": "Denali",
-          "battery": null,
-          "pkg": "Reserve",
-          "ext": "שחור",
-          "int": null,
-          "extras": []
-        },
-        {
-          "sid": "355948",
           "year": 2026,
           "status": "transit",
           "trim": "AT4X",
@@ -436,17 +297,16 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 6,
-        "transit": 1,
-        "ordered": 0
-      },
+      "avail": [
+        "stock",
+        "transit"
+      ],
       "years": [
         2026
       ],
       "colors": [
-        "לבן חול",
         "אפור-כסוף מטאלי",
+        "לבן חול",
         "שחור",
         "לבן"
       ],
@@ -458,7 +318,6 @@
       "model": "E-Class",
       "units": [
         {
-          "sid": "220351",
           "year": 2025,
           "status": "stock",
           "trim": "E350 4MATIC",
@@ -471,46 +330,6 @@
           ]
         },
         {
-          "sid": "221484",
-          "year": 2026,
-          "status": "stock",
-          "trim": "E350 4MATIC",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור מטאלי",
-          "int": null,
-          "extras": [
-            "חניה אוטומטית"
-          ]
-        },
-        {
-          "sid": "229313",
-          "year": 2025,
-          "status": "stock",
-          "trim": "E350 4MATIC",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור מטאלי",
-          "int": null,
-          "extras": [
-            "חניה אוטומטית"
-          ]
-        },
-        {
-          "sid": "258011",
-          "year": 2026,
-          "status": "stock",
-          "trim": "E350 4MATIC",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור מטאלי",
-          "int": null,
-          "extras": [
-            "חניה אוטומטית"
-          ]
-        },
-        {
-          "sid": "258245",
           "year": 2026,
           "status": "stock",
           "trim": "E350 4MATIC",
@@ -523,11 +342,9 @@
           ]
         }
       ],
-      "counts": {
-        "stock": 5,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2025,
         2026
@@ -543,22 +360,6 @@
       "model": "Silverado 2500HD",
       "units": [
         {
-          "sid": "192982",
-          "year": 2026,
-          "status": "stock",
-          "trim": "High Country",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור",
-          "int": null,
-          "extras": [
-            "התנעה מרחוק",
-            "וו גרירה",
-            "מדרגות חשמליות"
-          ]
-        },
-        {
-          "sid": "206641",
           "year": 2026,
           "status": "stock",
           "trim": "High Country",
@@ -573,139 +374,20 @@
           ]
         },
         {
-          "sid": "224443",
           "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
+          "status": "stock",
+          "trim": "High Country",
           "battery": null,
           "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231424",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231438",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231456",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231461",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
+          "ext": "שחור",
           "int": null,
-          "extras": []
+          "extras": [
+            "התנעה מרחוק",
+            "וו גרירה",
+            "מדרגות חשמליות"
+          ]
         },
         {
-          "sid": "231476",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231493",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231499",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "231547",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "235062",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "235174",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן חול",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "378898",
-          "year": 2026,
-          "status": "transit",
-          "trim": "ZR2",
-          "battery": null,
-          "pkg": "Bison",
-          "ext": "שחור",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "379369",
           "year": 2026,
           "status": "transit",
           "trim": "ZR2",
@@ -714,21 +396,70 @@
           "ext": "אפור ירוק",
           "int": "שחור",
           "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "transit",
+          "trim": "ZR2",
+          "battery": null,
+          "pkg": null,
+          "ext": "לבן",
+          "int": "שחור",
+          "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "transit",
+          "trim": "ZR2",
+          "battery": null,
+          "pkg": null,
+          "ext": "לבן חול",
+          "int": "שחור",
+          "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "transit",
+          "trim": "ZR2",
+          "battery": null,
+          "pkg": null,
+          "ext": "לבן חול",
+          "int": null,
+          "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "transit",
+          "trim": "ZR2",
+          "battery": null,
+          "pkg": null,
+          "ext": "שחור",
+          "int": "שחור",
+          "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "transit",
+          "trim": "ZR2",
+          "battery": null,
+          "pkg": "Bison",
+          "ext": "שחור",
+          "int": "שחור",
+          "extras": []
         }
       ],
-      "counts": {
-        "stock": 2,
-        "transit": 13,
-        "ordered": 0
-      },
+      "avail": [
+        "stock",
+        "transit"
+      ],
       "years": [
         2026
       ],
       "colors": [
-        "שחור",
         "לבן",
-        "לבן חול",
-        "אפור ירוק"
+        "שחור",
+        "אפור ירוק",
+        "לבן חול"
       ],
       "image": null
     },
@@ -738,7 +469,6 @@
       "model": "Hummer EV Pickup",
       "units": [
         {
-          "sid": "605031",
           "year": 2026,
           "status": "stock",
           "trim": "2X",
@@ -749,7 +479,6 @@
           "extras": []
         },
         {
-          "sid": "605315",
           "year": 2026,
           "status": "stock",
           "trim": "2X",
@@ -760,18 +489,6 @@
           "extras": []
         },
         {
-          "sid": "603994",
-          "year": 2026,
-          "status": "ordered",
-          "trim": "3X Carbon Fiber Package",
-          "battery": null,
-          "pkg": null,
-          "ext": "אפור מט",
-          "int": "אדום",
-          "extras": []
-        },
-        {
-          "sid": "604103",
           "year": 2026,
           "status": "ordered",
           "trim": "3X Carbon Fiber Package",
@@ -780,13 +497,22 @@
           "ext": "אפור",
           "int": "שחור",
           "extras": []
+        },
+        {
+          "year": 2026,
+          "status": "ordered",
+          "trim": "3X Carbon Fiber Package",
+          "battery": null,
+          "pkg": null,
+          "ext": "אפור מט",
+          "int": "אדום",
+          "extras": []
         }
       ],
-      "counts": {
-        "stock": 2,
-        "transit": 0,
-        "ordered": 2
-      },
+      "avail": [
+        "stock",
+        "ordered"
+      ],
       "years": [
         2026
       ],
@@ -803,7 +529,6 @@
       "model": "Defender 110",
       "units": [
         {
-          "sid": "635057",
           "year": 2026,
           "status": "stock",
           "trim": "110 S",
@@ -814,7 +539,6 @@
           "extras": []
         },
         {
-          "sid": "639487",
           "year": 2026,
           "status": "stock",
           "trim": "110 X-Dynamic SE",
@@ -825,11 +549,9 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 2,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2026
       ],
@@ -845,18 +567,6 @@
       "model": "1500 TRX",
       "units": [
         {
-          "sid": "550555",
-          "year": 2026,
-          "status": "stock",
-          "trim": "RHO/TRX",
-          "battery": null,
-          "pkg": null,
-          "ext": "שחור",
-          "int": null,
-          "extras": []
-        },
-        {
-          "sid": "550666",
           "year": 2026,
           "status": "stock",
           "trim": "RHO/TRX",
@@ -867,11 +577,9 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 2,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2026
       ],
@@ -886,7 +594,6 @@
       "model": "Land Cruiser",
       "units": [
         {
-          "sid": "071178",
           "year": 2026,
           "status": "stock",
           "trim": null,
@@ -897,7 +604,6 @@
           "extras": []
         },
         {
-          "sid": "071892",
           "year": 2026,
           "status": "stock",
           "trim": null,
@@ -908,11 +614,9 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 2,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2026
       ],
@@ -928,7 +632,6 @@
       "model": "Hummer EV SUV",
       "units": [
         {
-          "sid": "603885",
           "year": 2026,
           "status": "stock",
           "trim": "3X Carbon Fiber Package",
@@ -939,7 +642,6 @@
           "extras": []
         },
         {
-          "sid": "604125",
           "year": 2026,
           "status": "ordered",
           "trim": "3X Carbon Fiber Package",
@@ -950,11 +652,10 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 1,
-        "transit": 0,
-        "ordered": 1
-      },
+      "avail": [
+        "stock",
+        "ordered"
+      ],
       "years": [
         2026
       ],
@@ -970,7 +671,6 @@
       "model": "Sierra EV",
       "units": [
         {
-          "sid": "418026",
           "year": 2026,
           "status": "stock",
           "trim": "AT4",
@@ -981,7 +681,6 @@
           "extras": []
         },
         {
-          "sid": "413508",
           "year": 2026,
           "status": "ordered",
           "trim": "Denali",
@@ -992,11 +691,10 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 1,
-        "transit": 0,
-        "ordered": 1
-      },
+      "avail": [
+        "stock",
+        "ordered"
+      ],
       "years": [
         2026
       ],
@@ -1012,7 +710,6 @@
       "model": "GLC Coupe",
       "units": [
         {
-          "sid": "495842",
           "year": 2025,
           "status": "stock",
           "trim": "GLC300 4MATIC",
@@ -1026,11 +723,9 @@
           "img": "/assets/vehicles/495842/1lzkT4bfXwCpEpNQzFtp7xofxf5cFqpNu.webp"
         }
       ],
-      "counts": {
-        "stock": 1,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2025
       ],
@@ -1045,7 +740,6 @@
       "model": "RAV4",
       "units": [
         {
-          "sid": "046615",
           "year": 2026,
           "status": "stock",
           "trim": null,
@@ -1056,11 +750,9 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 1,
-        "transit": 0,
-        "ordered": 0
-      },
+      "avail": [
+        "stock"
+      ],
       "years": [
         2026
       ],
@@ -1075,18 +767,6 @@
       "model": "Escalade IQ",
       "units": [
         {
-          "sid": "106802",
-          "year": 2026,
-          "status": "transit",
-          "trim": "Sport 1",
-          "battery": null,
-          "pkg": null,
-          "ext": "לבן",
-          "int": "שחור",
-          "extras": []
-        },
-        {
-          "sid": "108212",
           "year": 2026,
           "status": "transit",
           "trim": "Sport 1",
@@ -1097,18 +777,16 @@
           "extras": []
         },
         {
-          "sid": "108282",
           "year": 2026,
           "status": "transit",
           "trim": "Sport 1",
           "battery": null,
           "pkg": null,
-          "ext": "שחור",
+          "ext": "לבן",
           "int": "שחור",
           "extras": []
         },
         {
-          "sid": "108288",
           "year": 2026,
           "status": "transit",
           "trim": "Sport 1",
@@ -1119,20 +797,20 @@
           "extras": []
         }
       ],
-      "counts": {
-        "stock": 0,
-        "transit": 4,
-        "ordered": 0
-      },
+      "avail": [
+        "transit"
+      ],
       "years": [
         2026
       ],
       "colors": [
-        "לבן",
         "אפור",
+        "לבן",
         "שחור"
       ],
       "image": null
     }
-  ]
+  ],
+  "addons": [],
+  "logos": {}
 }

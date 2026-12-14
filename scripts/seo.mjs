@@ -440,7 +440,7 @@ function staticList(vehicles) {
     return `<li><a href="/stock/${encodeURIComponent(v.id)}/">${esc(vehicleTitle(v))}</a> — ${esc(line)}</li>`;
   }).join('\n');
   return `<div class="state" id="ym-static">
-<h2>${vehicles.length} רכבים במלאי</h2>
+<h2>רכבים במלאי</h2>
 <ul style="text-align:start;display:inline-block">
 ${rows}
 </ul>
@@ -453,7 +453,6 @@ function itemListLd(vehicles) {
     '@type': 'ItemList',
     name: 'המלאי של ' + BIZ.name,
     url: SITE + '/stock/',
-    numberOfItems: vehicles.length,
     itemListElement: vehicles.map((v, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -512,7 +511,6 @@ ${urls.map(u => `  <url>
 }
 
 function llms(vehicles, updatedAt) {
-  const avail = vehicles.filter(v => v.status !== 'sold');
   const line = v => {
     const bits = [
       v.year, colorText(v), variantsText(v) && 'גרסאות: ' + variantsText(v), v.condition,
@@ -534,7 +532,7 @@ function llms(vehicles, updatedAt) {
 מחירים אינם מתפרסמים באתר — כל רכב מוצע "לפרטים, צרו קשר".
 מותגים שהסוכנות מספקת: ${BIZ.brands.join(', ')} (לא כולם במלאי בכל רגע; חלקם מובאים בהזמנה).
 
-עודכן: ${updatedAt || new Date().toISOString()} · ${vehicles.length} רכבים בסך הכל, ${avail.length} לא מכורים.
+עודכן: ${updatedAt || new Date().toISOString()}.
 
 ## דפים מרכזיים
 

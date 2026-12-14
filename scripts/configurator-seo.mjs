@@ -14,12 +14,13 @@ import { SITE, BIZ, dealerLd } from './seo.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ldJson = o => JSON.stringify(o).replace(/</g, '\\u003c');
-const STATUS = { stock: ['מחכה באולם', 'מחכים באולם'], transit: ['בדרך אלינו', 'בדרך אלינו'], ordered: ['הוזמן מהיצרן', 'הוזמנו מהיצרן'] };
+const STATUS = { stock: 'יש באולם', transit: 'בדרך אלינו', ordered: 'בהזמנה מהיצרן' };
 const BAT = { MR: 'סוללה רגילה (MR)', ER: 'סוללה מוגדלת (ER)' };
 
 export const modelUrl = m => `${SITE}/stock/m/${encodeURIComponent(m.key)}/`;
 const uniq = a => [...new Set(a.filter(Boolean))];
-const avail = c => ['stock', 'transit', 'ordered'].filter(s => c[s]).map(s => `${c[s]} ${STATUS[s][c[s] > 1 ? 1 : 0]}`).join(', ');
+// בלי כמויות (החלטת אלעד 14/12): רק אילו סטטוסים קיימים
+const avail = a => (a || []).map(s => STATUS[s]).filter(Boolean).join(', ');
 
 function facts(m) {
   const u = m.units;
@@ -31,8 +32,7 @@ function facts(m) {
     ext: uniq(u.map(x => x.ext)),
     int: uniq(u.map(x => x.int)),
     extras: uniq(u.flatMap(x => x.extras || [])),
-    total: u.length,
-    availability: avail(m.counts),
+    availability: avail(m.avail),
   };
 }
 
@@ -47,7 +47,7 @@ function description(f) {
 
 function faq(f) {
   const qa = [
-    [`האם ${f.name} זמין עכשיו בישראל?`, `כן. בידידיה מוטורס בקרית אתא יש כרגע ${f.availability}. המלאי מתעדכן אוטומטית מהמערכת.`],
+    [`האם ${f.name} זמין עכשיו בישראל?`, `כן. בידידיה מוטורס בקרית אתא: ${f.availability}. המלאי מתעדכן אוטומטית מהמערכת.`],
     f.trims.length ? [`אילו גרסאות של ${f.name} יש במלאי?`, `${f.trims.join(', ')}.`] : null,
     f.ext.length ? [`באילו צבעים ${f.name} זמין?`, `צבעי חוץ: ${f.ext.join(', ')}.` + (f.int.length ? ` צבעי פנים: ${f.int.join(', ')}.` : '')] : null,
     [`כמה עולה ${f.name}?`, `המחיר נמסר בהצעה אישית לפי הגרסה, הצבע והתוספות שבוחרים. משאירים פרטים בעמוד "בנה לך רכב" או מתקשרים ל-${BIZ.landlineHe}.`],
@@ -167,12 +167,12 @@ export function buildConfiguratorSeo(root) {
   const stock = resolve(root, 'stock/index.html');
   if (existsSync(stock)) {
     const html = readFileSync(stock, 'utf8');
-    const list = `<section id="ym-cfg"><h2>${models.length} דגמים זמינים לבנייה</h2><ul>` + models.map(m => {
+    const list = `<section id="ym-cfg"><h2>דגמים זמינים לבנייה</h2><ul>` + models.map(m => {
       const f = facts(m);
       return `<li><a href="/stock/m/${encodeURIComponent(m.key)}/">${esc(f.name)}</a> — ${esc([f.availability, f.trims.join(', '), f.ext.join(', ')].filter(Boolean).join(' · '))}</li>`;
     }).join('') + '</ul></section>';
     const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'בנה לך רכב — דגמים במלאי ידידיה מוטורס', url: SITE + '/stock/',
-      numberOfItems: models.length, itemListElement: models.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: modelUrl(m), name: `${m.make} ${m.model}` })) };
+      itemListElement: models.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: modelUrl(m), name: `${m.make} ${m.model}` })) };
     let next = replaceBetween(html, 'cfg', list);
     next = replaceBetween(next, 'cfgld', `<script type="application/ld+json">${ldJson(itemList)}</script>`);
     if (next !== html) writeFileSync(stock, next);
