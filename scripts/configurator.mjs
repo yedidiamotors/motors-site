@@ -106,6 +106,20 @@ export function groupModels(units, photos = {}) {
   return models;
 }
 
+// תמונה בלי רקע (scripts/cutout.py) קודמת למקור כשהיא קיימת על הדיסק
+export function applyCutouts(models, root) {
+  const cut = img => {
+    if (!img || !img.endsWith('.webp') || img.endsWith('.cut.webp')) return img;
+    const c = img.slice(0, -5) + '.cut.webp';
+    return existsSync(resolve(root, '.' + c)) ? c : img;
+  };
+  for (const m of models) {
+    m.image = cut(m.image);
+    for (const u of m.units) if (u.img) u.img = cut(u.img);
+  }
+  return models;
+}
+
 export async function buildConfigurator({ root, vehicles }) {
   const out = resolve(root, 'data/configurator.json');
   const url = configuratorUrl();
@@ -131,6 +145,7 @@ export async function buildConfigurator({ root, vehicles }) {
   }
 
   const models = groupModels(data.units, photos);
+  applyCutouts(models, root);
   const addons = cleanAddons(data.addons);
   const logos = brandLogos(root);
   const payload = { updated_at: data.generated_at || new Date().toISOString(), models, addons, logos };

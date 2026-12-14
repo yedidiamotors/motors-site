@@ -54,9 +54,25 @@ jobs:
           YM_PROXY_KEY: ${{ secrets.YM_PROXY_KEY }}
         run: node scripts/sync-inventory.mjs
 
+      # ניקוי רקע לתמונות "בנה לך רכב" (מודל פילוח פתוח, לא AI יוצר). כישלון כאן לא עוצר את הסנכרון.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-birefnet-general-lite-v1
+      - name: ניקוי רקע לתמונות הקונפיגורטור
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          pip install -q "rembg[cpu]==2.0.92"
+          python scripts/cutout.py
+          node scripts/apply-cutouts.mjs
+
       - name: קיבוע השינוי
         run: |
-          PATHS="data/inventory.json data/configurator.json data/site-images.json assets sitemap.xml llms.txt stock v"
+          PATHS="data/inventory.json data/configurator.json data/cutout-skip.json data/site-images.json assets sitemap.xml llms.txt stock v"
           if [[ -z "$(git status --porcelain -- $PATHS)" ]]; then
             echo "אין שינוי לקבע."
             exit 0

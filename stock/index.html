@@ -316,6 +316,9 @@
     .acts .btn{min-width:0;flex:1 1 100%}
     .acts .btn.p[data-step],.acts .btn.w{display:none}
   }
+  img.cut{object-fit:contain!important;filter:drop-shadow(0 18px 14px rgba(0,0,0,.22))}
+  .model .pic img.cut{padding:14px 18px 6px;background:radial-gradient(ellipse 60% 16% at 50% 90%,rgba(0,0,0,.14),transparent 70%),linear-gradient(#fff,#efefef)}
+  .stage .pic img.cut{width:88%;height:92%}
 </style>
 </head>
 <body>
@@ -535,7 +538,7 @@ function photoOf(list){
   return u ? u.img : (M && M.image) || null;
 }
 function picHtml(img, alt, brand){
-  if (img) return '<img src="' + esc(img) + '" alt="' + esc(alt) + '">';
+  if (img) return '<img' + (/\.cut\.webp$/.test(img) ? ' class="cut"' : '') + ' src="' + esc(img) + '" alt="' + esc(alt) + '">';
   return '<div class="nophoto"><span class="wm">' + esc(brand) + '</span><span>הצילום של הרכב הזה בדרך לאתר</span></div>';
 }
 function logoHtml(make){
@@ -598,7 +601,7 @@ function renderModels(){
   app.innerHTML = '<h2 class="ask">איזה ' + esc(B.make) + ' בא לכם?</h2><p class="ask-sub">בוחרים דגם, ואז מרכיבים אותו בדיוק כמו שאתם אוהבים.</p>' +
     '<div class="models">' + B.models.map(function(m){
       var i = MODELS.indexOf(m);
-      var pic = m.image ? '<img src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
+      var pic = m.image ? '<img' + (/\.cut\.webp$/.test(m.image) ? ' class="cut"' : '') + ' src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
                         : picHtml(null, '', m.make);
       return '<button class="model" type="button" data-m="' + i + '" aria-label="להרכיב ' + esc(m.make + ' ' + m.model) + '">' +
         '<div class="pic">' + pic + '</div>' +
