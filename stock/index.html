@@ -268,6 +268,54 @@
     .ask{margin-top:28px}
     .offer{padding:24px 18px}
   }
+
+  /* ---- builder: car in the middle, choices below (manufacturer-configurator layout) ---- */
+  .builder{display:block;padding-top:18px}
+  .builder .back{display:block;margin:0 0 6px}
+  .stage{position:relative;top:auto;background:none;overflow:visible;text-align:center}
+  .stage .nm{font:700 clamp(34px,4vw,58px)/1 var(--display);margin:0;display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap}
+  .stage .nm small{font:400 15px/1 var(--body,inherit);color:var(--pmuted);letter-spacing:.08em}
+  .stage .pic{aspect-ratio:auto;height:min(48vh,520px);margin:6px auto 0;max-width:1100px;background:radial-gradient(ellipse 60% 18% at 50% 92%,rgba(0,0,0,.16),transparent 70%),linear-gradient(#fff,#f1f1f1);display:flex;align-items:center;justify-content:center}
+  .stage .pic img{width:100%;height:100%;object-fit:contain;animation:fadein .5s var(--ease)}
+  .stage .pic .nophoto{width:100%;height:100%}
+  .stage .sim{position:absolute;bottom:12px;inset-inline-start:12px;font-size:11.5px;letter-spacing:.08em;background:rgba(255,255,255,.85);padding:3px 9px;color:var(--pmuted)}
+  .stage .sum{padding:14px 0 4px;align-items:center;gap:8px}
+  .stage .picked{justify-content:center}
+  .steps{max-width:920px;margin:0 auto;padding-top:18px;border-top:1px solid var(--pline)}
+  .panel{gap:22px}
+  .q{text-align:center}
+  .q h3{font-size:clamp(24px,2.4vw,30px)}
+  .q .hint{margin-inline:auto}
+  .q h4{text-align:center}
+  .opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .opt{border-radius:999px;padding:11px 20px;font-size:14.5px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+  .opt small{display:none}
+  .opt.swo{flex-direction:column;border:0;background:none;padding:4px 6px;border-radius:0;min-width:84px;gap:8px;font-weight:600;font-size:13px}
+  .opt.swo .sw{width:54px;height:54px;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+  .opt.swo:hover .sw{transform:scale(1.06)}
+  .opt.swo[aria-pressed="true"]{background:none;color:var(--pink)}
+  .opt.swo[aria-pressed="true"] .sw{outline-color:var(--gold)}
+  .opt.swo[aria-pressed="true"]::after{display:none}
+  .opt.swo.off{border:0}
+  .opt.swo.off .sw{opacity:.5}
+  .addons{justify-content:center}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 10px}
+  .acts .btn{min-width:200px}
+  .acts .next{order:-1}
+  @media (max-width:760px){
+    .builder{padding-bottom:110px}
+    .stage{position:sticky;top:var(--navh,64px);z-index:5;background:#fff;margin-inline:-16px;padding:4px 16px 0;box-shadow:0 10px 18px -16px rgba(0,0,0,.35)}
+    .stage .nm{font-size:24px;gap:8px}
+    .stage .pic{height:26vh;min-height:160px}
+    .stage .sum{padding:6px 0 8px}
+    .stage .match,.stage .sum .avail{display:none}
+    .stage .picked span{font-size:11.5px}
+    .opt{padding:10px 16px;font-size:14px}
+    .opt.swo{min-width:70px}
+    .opt.swo .sw{width:46px;height:46px}
+    .acts .btn{min-width:0;flex:1 1 100%}
+    .acts .btn.p[data-step],.acts .btn.w{display:none}
+  }
 </style>
 </head>
 <body>
@@ -503,6 +551,7 @@ function go(k, noScroll){
   render();
   syncUrl();
   // הפס דביק, אז גוללים לתחילת התוכן ולא לפס עצמו
+  document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
   if (!noScroll) window.scrollTo({ top: Math.max(0, app.getBoundingClientRect().top + scrollY - nav.offsetHeight - 12), behavior: 'smooth' });
 }
 function next(){ var l = liveSteps(), i = stepIndex(STEP); if (i >= 0 && i < l.length - 1) go(l[i + 1].k); }
@@ -683,23 +732,23 @@ function renderBuilder(){
 
   var nl = nextLabel();
 
+  var cta = STEP !== 'offer' ? '<button class="btn p" type="button" data-step="offer">שמרו לי אותו</button>' +
+    '<a class="btn w" href="' + waUrl(list) + '" target="_blank" rel="noopener">וואטסאפ</a>' : '';
+
   app.innerHTML =
     '<div class="builder">' +
-      '<aside class="stage" aria-live="polite">' +
-        '<div class="pic">' + picHtml(img, title(), M.make) + '</div>' +
+      '<button class="back" type="button" data-step="model">→ לכל הדגמים של ' + esc(M.make) + '</button>' +
+      '<section class="stage" aria-live="polite">' +
+        '<div class="nm">' + esc(title()) + (years.length ? '<small>' + esc(years.join(' / ')) + '</small>' : '') + '</div>' +
+        '<div class="pic">' + picHtml(img, title(), M.make) + (img ? '<span class="sim">להמחשה</span>' : '') + '</div>' +
         '<div class="sum">' +
-          '<div class="nm">' + esc(title()) + '<small>' + esc(years.join(' / ')) + '</small></div>' +
           '<div class="picked">' + chosen().map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
           '<div class="match">' + (av[0] === 'stock' ? '<b>יש לנו כזה!</b> הוא מחכה לכם באולם' : av[0] === 'transit' ? '<b>יש לנו כזה!</b> הוא כבר בדרך אלינו' : '<b>אפשר להשיג כזה</b> בהזמנה מהיצרן') + '</div>' +
-          '<div class="avail">' + chips(av) + '</div>' +
-          (STEP !== 'offer' ? '<div class="cta"><button class="btn p" type="button" data-step="offer">שמרו לי אותו</button>' +
-            '<a class="btn w" href="' + waUrl(list) + '" target="_blank" rel="noopener">וואטסאפ</a></div>' : '') +
         '</div>' +
-      '</aside>' +
+      '</section>' +
       '<div class="steps">' +
-        '<button class="back" type="button" data-step="model">→ לכל הדגמים של ' + esc(M.make) + '</button>' +
         '<div class="panel">' + stepBody() + '</div>' +
-        (nl ? '<button class="btn p next" type="button" data-next>' + esc(nl) + '</button>' : '') +
+        '<div class="acts">' + (nl ? '<button class="btn p next" type="button" data-next>' + esc(nl) + '</button>' : '') + cta + '</div>' +
       '</div>' +
     '</div>';
 
