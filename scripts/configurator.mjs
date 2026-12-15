@@ -106,6 +106,17 @@ export function groupModels(units, photos = {}) {
   return models;
 }
 
+// צילום שהועלה לדגם בתיקיית "תמונות אתר/אתר" (קובץ "דגם <מותג> <דגם>") — קודם לצילומי היחידות
+export function applyModelPhotos(models, root) {
+  let map = {};
+  try { map = JSON.parse(readFileSync(resolve(root, 'data/site-images.json'), 'utf8')); } catch {}
+  for (const m of models) {
+    const e = map['model-' + m.key];
+    if (e && e.path && existsSync(resolve(root, '.' + e.path))) m.image = e.path;
+  }
+  return models;
+}
+
 // תמונה בלי רקע (scripts/cutout.py) קודמת למקור כשהיא קיימת על הדיסק
 export function applyCutouts(models, root) {
   const cut = img => {
@@ -145,6 +156,7 @@ export async function buildConfigurator({ root, vehicles }) {
   }
 
   const models = groupModels(data.units, photos);
+  applyModelPhotos(models, root);
   applyCutouts(models, root);
   const addons = cleanAddons(data.addons);
   const logos = brandLogos(root);

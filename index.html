@@ -1004,6 +1004,20 @@ document.addEventListener('DOMContentLoaded', async function() {
                          font: 700 12px/1 Heebo, sans-serif; letter-spacing: .06em; text-decoration: none; }
   .ym-lineup .ym-cta .p { background: #000; color: #fff; }
   .ym-lineup .ym-cta .s { border: 1px solid #000; color: #000; }
+  .ym-lineup a.ym-card { text-decoration: none; color: #000; transition: transform .25s ease, box-shadow .25s ease; }
+  .ym-lineup a.ym-card:hover { color: #000; transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(0,0,0,.45); }
+  .ym-lineup .ym-photo { overflow: hidden; }
+  .ym-lineup .ym-photo img { transition: transform .6s ease; }
+  .ym-lineup a.ym-card:hover .ym-photo img { transform: scale(1.04); }
+  .ym-lineup .ym-photo.studio { background: radial-gradient(ellipse 62% 14% at 50% 88%, rgba(0,0,0,.22), transparent 70%), linear-gradient(#fff, #e6e6e6); }
+  .ym-lineup .ym-photo img.cut { object-fit: contain; padding: 18px 22px 22px; filter: drop-shadow(0 16px 12px rgba(0,0,0,.25)); }
+  .ym-lineup .ym-none { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 400 13px/1 Heebo, sans-serif; color: #8a8a8a; }
+  .ym-lineup .ym-none b { font: 700 46px/1 Karantina, Heebo, sans-serif; white-space: nowrap; color: #cfcfcf; letter-spacing: .02em; }
+  .ym-lineup .ym-badge.ordered { background: #555; }
+  .ym-lineup .ym-dots { display: flex; gap: 6px; margin-top: 4px; }
+  .ym-lineup .ym-dots span { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .ym-lineup .ym-cta span.p { flex: 1 1 0; text-align: center; padding: 14px 10px; background: #000; color: #fff; font: 700 13px/1 Heebo, sans-serif; letter-spacing: .06em; transition: background .2s; }
+  .ym-lineup a.ym-card:hover .ym-cta span.p { background: #C9A24A; color: #000; }
   .ym-lineup .ym-all { align-self: center; margin-top: 8px; border: 1px solid #000; color: #000;
                        text-decoration: none; padding: 18px 40px;
                        font: 700 13px/1 Heebo, sans-serif; letter-spacing: .08em; }
@@ -1067,93 +1081,72 @@ document.addEventListener('DOMContentLoaded', async function() {
       });
     }
 
+    // מקור: data/configurator.json — דגם אחד לכל סוג, שמות מנורמלים, וזמינות בלי כמויות
+    // (החלטת אלעד 14/12: לא חושפים ללקוח כמויות רכבים או וריאציות).
     var STATUS = {
-      available: { he: 'זמין',  cls: '' },
-      in_transit: { he: 'בדרך', cls: 'transit' },
-      sold:      { he: 'נמכר',  cls: 'sold' }
+      stock:   { he: 'יש באולם',      cls: '' },
+      transit: { he: 'בדרך אלינו',    cls: 'transit' },
+      ordered: { he: 'בהזמנה מהיצרן', cls: 'ordered' }
     };
-    var ORDER = { available: 0, in_transit: 1, sold: 2 };
+    var COLORS = [
+      [/בלו\s*סמוק|כחול\s*עשן/, '#5b6b7e'], [/כחול/, '#2b4a7a'], [/ירוק/, '#5d6b55'], [/אדום/, '#8e1b1b'], [/חום|קוניאק/, '#6b4a33'],
+      [/סהרה|חול|בז/, '#cdbb98'], [/בטון/, '#8a8d8f'], [/כסו?ף/, '#b9bcc0'], [/אפור\s*מט/, '#55585c'], [/אפור/, '#6f7276'],
+      [/לבן/, '#eeeeec'], [/שחור/, '#151517']
+    ];
+    function hex(n) { n = String(n || ''); for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0].test(n)) return COLORS[i][1]; return '#7a7d82'; }
 
-    function specLine(v) {
-      if (v.description) return v.description;
-      if (v.features && v.features.length) return v.features.slice(0, 3).join(' · ');
-      var bits = [];
-      if (v.year) bits.push(v.year);
-      if (v.color) bits.push(v.color);
-      return bits.join(' · ');
-    }
-
-    function cardHtml(v) {
-      var st = STATUS[v.status] || STATUS.available;
-      var img = (v.images && v.images[0])
-        ? '<img src="' + esc(v.images[0]) + '" alt="' + esc(v.make + ' ' + v.model) + '" loading="lazy">'
-        : '<span class="ym-none">אין תמונה</span>';
-      var meta = [];
-      if (v.year) meta.push(v.year);
-      if (v.color) meta.push(v.color);
-      if (v.condition) meta.push(v.condition);
+    function cardHtml(m) {
+      var a = (m.avail || [])[0];
+      var st = STATUS[a] || STATUS.ordered;
+      var cut = m.image && /\.cut\.webp$/.test(m.image);
+      var img = m.image
+        ? '<img' + (cut ? ' class="cut"' : '') + ' src="' + esc(m.image.replace(/\.webp$/, '@600.webp')) + '" alt="' + esc(m.make + ' ' + m.model) + '" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + esc(m.image) + '\'}">'
+        : '<span class="ym-none"><b>' + esc(m.make) + '</b>הצילום בדרך לאתר</span>';
+      var href = STOCK_URL + '?m=' + encodeURIComponent(m.key);
       return '' +
-        '<div class="ym-card">' +
-          '<div class="ym-photo">' + img +
+        '<a class="ym-card" href="' + href + '">' +
+          '<div class="ym-photo' + (cut ? ' studio' : '') + '">' + img +
             '<span class="ym-badge ' + st.cls + '">' + esc(st.he) + '</span>' +
           '</div>' +
           '<div class="ym-body">' +
-            '<div class="ym-make">' + esc(v.make) + (meta.length ? ' · ' + esc(meta.join(' · ')) : '') + '</div>' +
-            '<div class="ym-model">' + esc(v.model) + '</div>' +
-            '<div class="ym-spec">' + esc(specLine(v)) + '</div>' +
-            '<div class="ym-cta">' +
-              '<a class="p" href="#lead">הצעת מחיר</a>' +
-              '<a class="s" href="#lead">נסיעת מבחן</a>' +
-            '</div>' +
+            '<div class="ym-make">' + esc(m.make) + ((m.years || []).length ? ' · ' + esc(m.years.join(' / ')) : '') + '</div>' +
+            '<div class="ym-model">' + esc(m.model) + '</div>' +
+            '<div class="ym-dots">' + (m.colors || []).slice(0, 6).map(function (c) { return '<span title="' + esc(c) + '" style="background:' + hex(c) + '"></span>'; }).join('') + '</div>' +
+            '<div class="ym-cta"><span class="p">בנו אותו ←</span></div>' +
           '</div>' +
-        '</div>';
+        '</a>';
     }
 
     function sectionHtml() {
-      var everything = (data && data.vehicles) || [];
-      // דף הבית מציג רכבים חדשים בלבד. יד שנייה נמצאת בעמוד המלאי.
-      var all = everything.filter(function (v) { return /חדש/.test(v.condition || ''); });
+      var all = (data && data.models) || [];
       var makes = [];
-      all.forEach(function (v) { if (v.make && makes.indexOf(v.make) < 0) makes.push(v.make); });
-      makes.sort();
+      all.forEach(function (m) { if (m.make && makes.indexOf(m.make) < 0) makes.push(m.make); });
 
-      var list = all.filter(function (v) { return brand === 'הכל' || v.make === brand; });
-      // סדר: זמינים קודם, ובתוכם רכבים עם תמונות לפני רכבים בלי — תמונה מוכרת, "אין תמונה" לא
-      list = list.slice().sort(function (a, b) {
-        var so = (ORDER[a.status] == null ? 3 : ORDER[a.status]) - (ORDER[b.status] == null ? 3 : ORDER[b.status]);
-        if (so) return so;
-        var ai = (a.images && a.images.length) ? 1 : 0, bi = (b.images && b.images.length) ? 1 : 0;
-        if (ai !== bi) return bi - ai;
-        return ((b.images || []).length) - ((a.images || []).length);
-      });
+      var list = all.filter(function (m) { return brand === 'הכל' || m.make === brand; });
+      // דגמים עם צילום אמיתי קודם; בתוך כל קבוצה הסדר מהקובץ (הכי זמין קודם)
+      list = list.map(function (m, i) { return { m: m, i: i }; })
+        .sort(function (a, b) { return (b.m.image ? 1 : 0) - (a.m.image ? 1 : 0) || a.i - b.i; })
+        .map(function (x) { return x.m; })
+        .slice(0, MAX_CARDS);
 
       var chips = ['הכל'].concat(makes).map(function (b) {
         return '<button type="button" data-ym-brand="' + esc(b) + '" aria-pressed="' +
                (b === brand ? 'true' : 'false') + '">' + esc(b) + '</button>';
       }).join('');
 
-      // תצוגה מגוונת: קודם דגם אחד מכל סוג, ורק אם נשאר מקום ממלאים בכפילויות
-      var seen = {}, primary = [], rest = [];
-      list.forEach(function (v) {
-        var key = (v.make || '') + '|' + (v.model || '');
-        if (seen[key]) { rest.push(v); } else { seen[key] = 1; primary.push(v); }
-      });
-      var picked = primary.concat(rest).slice(0, MAX_CARDS);
-
-      var cards = picked.map(cardHtml).join('');
-      if (!cards) cards = '<div class="ym-spec">אין כרגע רכבים להצגה בקטגוריה הזו.</div>';
+      var cards = list.map(cardHtml).join('');
+      if (!cards) cards = '<div class="ym-sub">אין כרגע דגמים להצגה במותג הזה.</div>';
 
       return '' +
         '<div class="ym-head">' +
           '<div>' +
             '<h2>הדגמים שלנו</h2>' +
-            '<div class="ym-sub">' + everything.filter(function (v) { return v.status !== 'sold'; }).length +
-              ' רכבים במלאי · מתעדכן ישירות מהמערכת</div>' +
+            '<div class="ym-sub">רק מה שבאמת אצלנו באולם או בדרך · מתעדכן ישירות מהמערכת</div>' +
           '</div>' +
           '<div class="ym-brands">' + chips + '</div>' +
         '</div>' +
         '<div class="ym-grid">' + cards + '</div>' +
-        '<a class="ym-all" href="' + STOCK_URL + '">לכל המלאי ←</a>';
+        '<a class="ym-all" href="' + STOCK_URL + '">בנו את הרכב שלכם ←</a>';
     }
 
     function render() {
@@ -1174,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         orig.parentNode.insertBefore(sec, orig.nextSibling);
       }
       // בונים מחדש רק כשצריך — אחרת ה-MutationObserver שלנו היה מזין את עצמו
-      var sig = brand + '|' + (data.count || 0) + '|' + (data.updated_at || '');
+      var sig = brand + '|' + ((data.models || []).length) + '|' + (data.updated_at || '');
       if (sec.__ymSig !== sig || !sec.firstChild) {
         sec.innerHTML = sectionHtml();
         sec.__ymSig = sig;
@@ -1283,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       }, 0);
     }
 
-    fetch('/data/inventory.json', { cache: 'no-cache' })
+    fetch('/data/configurator.json', { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (j) { data = j; apply(); })
       .catch(function () {});

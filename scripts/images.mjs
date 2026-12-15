@@ -260,8 +260,14 @@ const SITE_SLOTS = {
 const SITE_MAX_WIDTH = 1920;
 const SITE_QUALITY = 82;
 
+// צילום לדגם ב"בנה לך רכב" ובסקשן "הדגמים שלנו": קובץ בשם "דגם Chevrolet Silverado EV.jpg"
+// (או "model GMC Sierra 2500HD.png") → model-chevrolet-silverado-ev. אותו מפתח כמו ב-configurator.json.
+const modelKey = s => String(s).replace(/\s+/g, ' ').trim().toLowerCase().replace(/[^a-z0-9א-ת]+/g, '-').replace(/^-+|-+$/g, '');
+
 function slotFor(fileName) {
   const base = String(fileName || '').replace(/\.[a-z0-9]+$/i, '');
+  const mm = base.match(/^\s*(?:דגם|model)[\s\-_]+(.+)$/i);
+  if (mm && modelKey(mm[1])) return 'model-' + modelKey(mm[1]);
   const key = base.toLowerCase().replace(/[\s\-_'"״׳]/g, '');
   // סדרת הירו: "הירו", "הירו 2", "hero3"... → hero, hero-2, hero-3 — מצגת בראש הדף
   const hero = key.match(/^(?:הירו|hero)(\d{1,2})?$/);
@@ -315,6 +321,11 @@ export async function processSiteImages({ root, proxyBase, log = console.log }) 
     try {
       await fetchToFile(proxyBase + f.id, tmp);
       convertSiteImage(tmp, dest);
+      if (slot.startsWith('model-')) {
+        run(IM, [dest, '-resize', '600x600>', '-quality', String(SITE_QUALITY), 'webp:' + dest.replace(/\.webp$/, '@600.webp')]);
+        // צילום חדש לדגם — הגרסה בלי הרקע תיווצר מחדש (scripts/cutout.py)
+        for (const x of ['.cut.webp', '.cut@600.webp']) rmSync(dest.replace(/\.webp$/, x), { force: true });
+      }
       next[slot] = { id: f.id, path }; converted++;
     } catch (e) {
       log(`  תמונת עיצוב "${f.name}" נכשלה: ${String(e.message).split('\n')[0]}`);
@@ -326,7 +337,11 @@ export async function processSiteImages({ root, proxyBase, log = console.log }) 
 
   // קובץ שנמחק מהדרייב — נמחק גם מהאתר
   if (existsSync(dir)) {
-    const keep = new Set(Object.values(next).map(v => v.path.split('/').pop()));
+    const keep = new Set();
+    for (const v of Object.values(next)) {
+      const f = v.path.split('/').pop(), b = f.replace(/\.webp$/, '');
+      [f, b + '@600.webp', b + '.cut.webp', b + '.cut@600.webp'].forEach(x => keep.add(x));
+    }
     for (const f of readdirSync(dir)) if (!keep.has(f)) rmSync(join(dir, f), { force: true });
   }
 

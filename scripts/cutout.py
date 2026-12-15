@@ -27,7 +27,7 @@ def wanted():
     out = []
     for m in d.get('models', []):
         for p in [m.get('image')] + [u.get('img') for u in m.get('units', [])]:
-            if not p or not p.startswith('/assets/vehicles/') or not p.endswith('.webp'):
+            if not p or not (p.startswith('/assets/vehicles/') or p.startswith('/assets/site/model-')) or not p.endswith('.webp'):
                 continue
             if p.endswith('.cut.webp'):
                 p = p[:-9] + '.webp'
