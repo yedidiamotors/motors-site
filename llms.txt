@@ -6,7 +6,7 @@
 מחירים אינם מתפרסמים באתר — כל רכב מוצע "לפרטים, צרו קשר".
 מותגים שהסוכנות מספקת: GMC, RAM, Mercedes-Benz, BMW, Chevrolet, Cadillac, Jeep, Ford (לא כולם במלאי בכל רגע; חלקם מובאים בהזמנה).
 
-עודכן: 2026-12-14T01:46:00.327Z · 23 רכבים בסך הכל, 14 לא מכורים.
+עודכן: 2026-12-18T14:56:12.811Z · 11 רכבים בסך הכל, 7 לא מכורים.
 
 ## דפים מרכזיים
 
@@ -28,22 +28,13 @@
 
 ## המלאי לפי יצרן
 
-### BMW
-
-- [BMW X1 2016](https://www.yedidia-motors.com/stock/TI-BMW-X1-2016-8S229/): 2016 · לבן · יד שנייה · 169,000 ק״מ · זמין · יד 2
-
 ### CHEVROLET
 
-- [CHEVROLET SAVANA MAX 2018](https://www.yedidia-motors.com/stock/TI-CHEVROLET-SAVANA-MAX-2018-8JEKT/): 2018 · לבן · יד שנייה · 225,000 ק״מ · זמין · יד 2
-- [CHEVROLET SILVERADO LTZ + 2021](https://www.yedidia-motors.com/stock/TI-CHEVROLET-SILVERADO-LTZ-2021-ZYQUQ/): 2021 · לבן · יד שנייה · 161,000 ק״מ · נמכר · יד 1
-- [CHEVROLET SILVERADO LTZ + 2022](https://www.yedidia-motors.com/stock/TI-CHEVROLET-SILVERADO-LTZ-2022-5LGT6/): 2022 · לבן · יד שנייה · 155,000 ק״מ · נמכר · יד 1
-- [CHEVROLET SILVERADO 4WT 2025](https://www.yedidia-motors.com/stock/TI-CHEVROLET-SILVERADO-4WT-2025-MK21E/): 2025 · לבן · יד שנייה · 43,000 ק״מ · נמכר · יד 1
 - [CHEVROLET SILVERADO EV LT 2026](https://www.yedidia-motors.com/stock/413563/): 2026 · מגיע ב-2 צבעים: בלו סמוק, שחור · גרסאות: Plus, סוללה מוגדלת (ER) (בלו סמוק) | סוללה רגילה (MR) (בלו סמוק) | Premium, סוללה מוגדלת (ER) (שחור) · חדש · זמין · נקודת עיגון, הנעה מרחוק · ללא גג פנורמי
 - [CHEVROLET SILVERADO EV TRAIL BOSS ER PREMIUM 2026](https://www.yedidia-motors.com/stock/413919/): 2026 · לבן פנינה · חדש · נמכר · נקודת עיגון, הנעה מרחוק · ללא גג פנורמי
 
 ### GMC
 
-- [GMC AT4 EV 2025](https://www.yedidia-motors.com/stock/TI-GMC-AT4-EV-2025-U6UPG/): 2025 · לבן · יד שנייה · 27,000 ק״מ · זמין · יד 1
 - [GMC HUMMER EV 2X PICKUP 2026](https://www.yedidia-motors.com/stock/605015/): 2026 · לבן · חדש · נמכר
 - [GMC HUMMER EV 3X SUV 2026](https://www.yedidia-motors.com/stock/603885/): 2026 · אפור מט · חדש · זמין
 - [GMC SIERRA DENALI EV MR 2026](https://www.yedidia-motors.com/stock/416023/): 2026 · לבן פנינה · חדש · נמכר · נקודת עיגון, חניה אוטומטית, הנעה מרחוק
@@ -60,16 +51,7 @@
 
 ### RAM
 
-- [RAM LIMITED 2021](https://www.yedidia-motors.com/stock/TI-RAM-LIMITED-2021-SBJ9E/): 2021 · כסף מטלי · יד שנייה · 225,000 ק״מ · זמין · יד 1
-- [RAM LIMITED 2022](https://www.yedidia-motors.com/stock/TI-RAM-LIMITED-2022-LHA3W/): 2022 · שחור · יד שנייה · 216,000 ק״מ · זמין · יד 2
-- [RAM LARAMIE 2024](https://www.yedidia-motors.com/stock/TI-RAM-LARAMIE-2024-Y7ZN3/): 2024 · לבן · יד שנייה · 103,000 ק״מ · זמין · יד 2
-- [RAM LIMITED 2021](https://www.yedidia-motors.com/stock/TI-RAM-LIMITED-2021-MVO6W/): 2021 · לבן · יד שנייה · 112,000 ק״מ · נמכר · יד 1
-- [RAM LARAMIE 2024](https://www.yedidia-motors.com/stock/TI-RAM-LARAMIE-2024-WU7DW/): 2024 · שחור · יד שנייה · 108,000 ק״מ · נמכר · יד 2
 - [RAM Ram 1500 TRX SRT Crew Cab 4x4 2027](https://www.yedidia-motors.com/stock/550666/): 2027 · שחור · חדש · זמין
-
-### SUBARU
-
-- [SUBARU Forester 2022](https://www.yedidia-motors.com/stock/TI-SUBARU-FORESTER-2022-HGP3Z/): 2022 · ירוק · יד שנייה · 160,000 ק״מ · זמין · יד 1
 
 ### TOYOTA
 
